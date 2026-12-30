@@ -1,5 +1,5 @@
 /**
- * Sarvar Tursunov — Structured Multilingual Portfolio Data
+ * Sarvar Tursunov — Structured Multilingual Portfolio Data (v2 — 3D Interactive Edition)
  * Edit this file anytime to update bio, clients, dates, IELTS score, links, or languages.
  */
 window.PORTFOLIO_DATA = {
@@ -13,15 +13,17 @@ window.PORTFOLIO_DATA = {
 
   locales: {
     ru: {
-      metaTitle: "Сарвар Турсунов — B2B Продажи & EdTech | thecrm.uz",
+      metaTitle: "Сарвар Турсунов — 3D Портфолио | B2B Продажи & EdTech · thecrm.uz",
       brandName: "Сарвар Турсунов",
       nav: {
-        clients: "Клиенты",
+        clients: "3D Клиенты",
+        simulator: "CRM-Симулятор",
         about: "Обо мне",
         experience: "Опыт",
         skills: "Навыки",
         contact: "Контакты",
         cta: "Связаться",
+        cmdHint: "Поиск",
       },
       hero: {
         badge: "B2B-продажи · thecrm.uz · Ташкент",
@@ -31,12 +33,21 @@ window.PORTFOLIO_DATA = {
         subtext:
           "Прошел путь от ранней самостоятельности, высокого сервиса в Amirsoy Resort и управления сменами в Teriyaki Bistro до продаж в EdTech и работы с крупными учебными центрами страны.",
         primaryCta: "Связаться со мной",
-        secondaryCta: "Карьерный путь",
-        printCta: "PDF / Печать",
+        secondaryCta: "3D-Экосистема клиентов",
+        printCta: "PDF",
         cardRoleLabel: "Текущая роль",
         cardRoleValue: "Продажи · thecrm.uz",
         cardLocationLabel: "Локация",
         cardLocationValue: "Ташкент, Узбекистан",
+        cardStatusLive: "Открыт к диалогу",
+        sceneLabel: "3D-сцена:",
+        sceneModes: [
+          { id: "orbital", label: "Ядро" },
+          { id: "network", label: "CRM-Сеть" },
+          { id: "vortex", label: "Воронка" },
+        ],
+        scenePulseBtn: "Импульс",
+        sceneHint: "Двигай курсор или кликни по фону для 3D-волны",
       },
       metrics: [
         {
@@ -57,36 +68,92 @@ window.PORTFOLIO_DATA = {
         },
       ],
       clients: {
-        eyebrow: "Ключевые проекты и клиенты",
+        eyebrow: "Интерактивная 3D-экосистема",
         title: "Компании, с которыми я работал",
         subtitle:
-          "Работаю с сильными образовательными брендами Узбекистана, помогая внедрять системный подход к учету и продажам.",
+          "Покрути 3D-сеть мышкой и кликни по любому узлу — покажу направление взаимодействия в рамках thecrm.uz.",
+        dragHint: "Потяни 3D-сцену на 360° · Кликни по узлу",
+        spotlightEyebrow: "Выбранный клиент",
+        focusLabel: "Фокус взаимодействия",
+        spotlightCta: "Обсудить похожий проект",
         items: [
           {
             initials: "NS",
             name: "Nekov School",
             category: "Учебный центр",
+            accent: "#3b82f6",
             role: "B2B-коммуникация, презентация и сопровождение по CRM-решениям thecrm.uz.",
+            focus: [
+              "Выявление ключевых задач по учету лидов и расписанию",
+              "Демонстрация возможностей автоматизации продаж и аналитики",
+              "Прямая деловая коммуникация с командой проекта",
+            ],
           },
           {
             initials: "MS",
             name: "My School",
             category: "Сеть школ",
+            accent: "#06b6d4",
             role: "Работа с крупным образовательным проектом и задачами автоматизации продаж.",
+            focus: [
+              "Системный подход к работе с потоком заявок и воронкой",
+              "Подбор оптимальной конфигурации процессов в thecrm.uz",
+              "Сопровождение диалога по масштабированию учета",
+            ],
           },
           {
             initials: "GE",
             name: "Grant Edu",
             category: "Учебный центр",
+            accent: "#10b981",
             role: "Переговоры и взаимодействие по цифровизации процессов учебного центра.",
+            focus: [
+              "Проведение переговоров и презентация ценности CRM для бизнеса",
+              "Анализ точек потери заявок на этапе обработки менеджерами",
+              "Подготовка решения под реальную структуру центра",
+            ],
           },
           {
             initials: "QZ",
             name: "Qorakol Ziyo",
             category: "Образование",
+            accent: "#8b5cf6",
             role: "Партнерская работа с крупным игроком образовательного рынка Узбекистана.",
+            focus: [
+              "Взаимодействие с крупным образовательным брендом",
+              "Фокус на прозрачности финансов, оплат и управленческого контроля",
+              "Выстраивание долгосрочных партнерских отношений",
+            ],
           },
         ],
+      },
+      simulator: {
+        eyebrow: "Интерактив · EdTech-инструмент",
+        title: "Симулятор потенциала CRM для учебного центра",
+        subtitle:
+          "Поскольку я ежедневно помогаю учебным центрам с thecrm.uz, посмотри вживую, где обычно теряются заявки и время команды.",
+        leadsLabel: "Входящих заявок в месяц",
+        checkLabel: "Средний чек за курс (тыс. сум)",
+        branchesLabel: "Количество филиалов",
+        modulesLabel: "Подключаемые модули thecrm.uz",
+        modules: [
+          { id: "aiCalls", label: "AI-звонки и контроль скриптов", boost: 0.06, hours: 14 },
+          { id: "socialBot", label: "Telegram / Instagram автоответы 24/7", boost: 0.07, hours: 18 },
+          { id: "payments", label: "Учет оплат (Click / Payme) и долгов", boost: 0.04, hours: 12 },
+        ],
+        resultTitle: "Ориентировочный эффект автоматизации",
+        resLeadsLabel: "Спасённых лидов / мес",
+        resHoursLabel: "Экономия времени / мес",
+        resHoursUnit: "ч",
+        resRevLabel: "Потенциал доп. выручки / мес",
+        resRevUnit: "млн сум",
+        funnelBefore: "Без системной CRM",
+        funnelAfter: "С автоматизацией",
+        disclaimer:
+          "* Ориентировочная модель для наглядной демонстрации. Точный расчет делаю после короткого аудита вашего учебного центра.",
+        ctaBtn: "Отправить расчет Сарвару",
+        prefillTemplate:
+          "Привет, Сарвар! Посчитал на твоем сайте потенциал CRM для учебного центра: ~{leads} заявок/мес, чек {check} тыс. сум, филиалов: {branches}. Хочу обсудить внедрение thecrm.uz.",
       },
       about: {
         eyebrow: "Обо мне",
@@ -294,19 +361,48 @@ window.PORTFOLIO_DATA = {
         ],
       },
       contact: {
-        eyebrow: "Контакты",
+        eyebrow: "Контакты и быстрая связь",
         title: "Открыт к диалогу, проектам и деловым знакомствам",
         subtitle:
-          "Если вы представляете учебный центр и хотите навести порядок в продажах с thecrm.uz, либо хотите обсудить сотрудничество — свяжитесь удобным способом.",
+          "Выбери тему ниже, напиши пару строк — сообщение сразу подготовится для отправки в Telegram или на Email.",
         callBtn: "Позвонить",
         telegramBtn: "Написать в Telegram",
         copyBtn: "Копировать",
         copiedToast: "Скопировано в буфер обмена",
+        composerTitle: "Быстрое сообщение",
+        composerTopics: [
+          { id: "crm", label: "Внедрение thecrm.uz", draft: "Привет, Сарвар! Хочу обсудить внедрение thecrm.uz для нашего учебного центра." },
+          { id: "collab", label: "Сотрудничество / Проект", draft: "Привет, Сарвар! Есть интересное предложение по сотрудничеству, давай созвонимся." },
+          { id: "network", label: "Нетворкинг", draft: "Привет, Сарвар! Посмотрел твой сайт-портфолио, рад познакомиться." },
+          { id: "video", label: "Видео / Контент", draft: "Привет, Сарвар! Хотел обсудить задачу по видеосъемке и монтажу." },
+        ],
+        composerPlaceholder: "Напиши короткое сообщение или выбери тему выше...",
+        composerSendTg: "В Telegram (текст скопируется)",
+        composerSendMail: "Отправить на Email",
+        composerCopiedTg: "Текст скопирован — открываю Telegram!",
         cards: [
           { label: "Телефон", value: "+998 33 006 70 06", copyValue: "+998330067006", href: "tel:+998330067006" },
           { label: "Email", value: "tursunovsarvar23@gmail.com", copyValue: "tursunovsarvar23@gmail.com", href: "mailto:tursunovsarvar23@gmail.com" },
           { label: "Локация", value: "Ташкент (Ц-5), Узбекистан", copyValue: "Tashkent, C5, Uzbekistan" },
           { label: "Компания", value: "thecrm.uz — CRM для учебных центров", href: "https://thecrm.uz", external: true },
+        ],
+      },
+      cmd: {
+        placeholder: "Быстрая команда: 3D-режим, раздел, язык, контакты...",
+        empty: "Ничего не найдено",
+        footerHint: "Esc — закрыть · Enter — выполнить",
+        actions: [
+          { id: "go-clients", group: "Навигация", label: "Перейти к 3D-экосистеме клиентов" },
+          { id: "go-simulator", group: "Навигация", label: "Открыть CRM-симулятор учебного центра" },
+          { id: "go-experience", group: "Навигация", label: "Смотреть карьерный путь" },
+          { id: "go-contact", group: "Навигация", label: "Перейти к контактам и сообщению" },
+          { id: "3d-orbital", group: "3D-Сцена", label: "3D-форма: Квантовое Ядро" },
+          { id: "3d-network", group: "3D-Сцена", label: "3D-форма: CRM-Сеть (матрица)" },
+          { id: "3d-vortex", group: "3D-Сцена", label: "3D-форма: Воронка роста" },
+          { id: "toggle-theme", group: "Интерфейс", label: "Переключить светлую / тёмную тему" },
+          { id: "copy-phone", group: "Контакты", label: "Скопировать телефон (+998 33 006 70 06)" },
+          { id: "copy-email", group: "Контакты", label: "Скопировать Email (tursunovsarvar23@gmail.com)" },
+          { id: "print-pdf", group: "Резюме", label: "Сохранить / распечатать PDF-резюме" },
         ],
       },
       footer: {
@@ -316,15 +412,17 @@ window.PORTFOLIO_DATA = {
     },
 
     uz: {
-      metaTitle: "Sarvar Tursunov — B2B Savdo & EdTech | thecrm.uz",
+      metaTitle: "Sarvar Tursunov — 3D Portfolio | B2B Savdo & EdTech · thecrm.uz",
       brandName: "Sarvar Tursunov",
       nav: {
-        clients: "Mijozlar",
+        clients: "3D Mijozlar",
+        simulator: "CRM-Simulyator",
         about: "Men haqimda",
         experience: "Tajriba",
         skills: "Ko‘nikmalar",
         contact: "Aloqa",
         cta: "Bog‘lanish",
+        cmdHint: "Qidiruv",
       },
       hero: {
         badge: "B2B savdo · thecrm.uz · Toshkent",
@@ -334,12 +432,21 @@ window.PORTFOLIO_DATA = {
         subtext:
           "Erta mustaqillik, Amirsoy Resort’dagi yuqori servis va Teriyaki Bistro’da boshqaruv tajribasidan EdTech savdosi hamda yirik o‘quv markazlari bilan hamkorlikkacha bo‘lgan yo‘l.",
         primaryCta: "Bog‘lanish",
-        secondaryCta: "Karyera yo‘li",
-        printCta: "PDF / Chop etish",
+        secondaryCta: "3D Mijozlar tarmog‘i",
+        printCta: "PDF",
         cardRoleLabel: "Hozirgi rol",
         cardRoleValue: "Savdo · thecrm.uz",
         cardLocationLabel: "Manzil",
         cardLocationValue: "Toshkent, O‘zbekiston",
+        cardStatusLive: "Muloqotga ochiq",
+        sceneLabel: "3D-sahna:",
+        sceneModes: [
+          { id: "orbital", label: "Yadro" },
+          { id: "network", label: "CRM-Tarmoq" },
+          { id: "vortex", label: "Voronka" },
+        ],
+        scenePulseBtn: "Impuls",
+        sceneHint: "Kursorni harakatlantiring yoki 3D-to‘lqin uchun fonga bosing",
       },
       metrics: [
         {
@@ -360,36 +467,92 @@ window.PORTFOLIO_DATA = {
         },
       ],
       clients: {
-        eyebrow: "Asosiy loyihalar va mijozlar",
+        eyebrow: "Interaktiv 3D-ekotizim",
         title: "Men ishlagan kompaniyalar",
         subtitle:
-          "O‘zbekistonning yetakchi ta’lim brendlari bilan ishlab, tizimli hisob va savdoni yo‘lga qo‘yishga yordam beraman.",
+          "3D-tarmoqni sichqoncha bilan aylantiring va istalgan tugunni bosing — thecrm.uz doirasidagi hamkorlik tafsilotlari ochiladi.",
+        dragHint: "3D-sahnani 360° aylantiring · Tugunni bosing",
+        spotlightEyebrow: "Tanlangan mijoz",
+        focusLabel: "Hamkorlik yo‘nalishi",
+        spotlightCta: "Shunga o‘xshash loyihani muhokama qilish",
         items: [
           {
             initials: "NS",
             name: "Nekov School",
             category: "O‘quv markazi",
+            accent: "#3b82f6",
             role: "thecrm.uz CRM yechimlari bo‘yicha B2B muloqot, taqdimot va hamrohlik.",
+            focus: [
+              "Lidlarni hisobga olish va dars jadvali bo‘yicha asosiy ehtiyojlarni aniqlash",
+              "Savdoni avtomatlashtirish va analitika imkoniyatlari taqdimoti",
+              "Loyiha jamoasi bilan bevosita biznes muloqot",
+            ],
           },
           {
             initials: "MS",
             name: "My School",
             category: "Ta’lim tarmog‘i",
+            accent: "#06b6d4",
             role: "Yirik ta’lim loyihasi bilan ishlash va savdo jarayonlarini avtomatlashtirish.",
+            focus: [
+              "Murojaatlar oqimi va savdo voronkasiga tizimli yondashuv",
+              "thecrm.uz ichida optimal jarayonlar konfiguratsiyasini tanlash",
+              "Hisobni kengaytirish bo‘yicha muloqot va hamrohlik",
+            ],
           },
           {
             initials: "GE",
             name: "Grant Edu",
             category: "O‘quv markazi",
+            accent: "#10b981",
             role: "O‘quv markazi jarayonlarini raqamlashtirish bo‘yicha muzokaralar va hamkorlik.",
+            focus: [
+              "Muzokaralar olib borish va biznes uchun CRM qiymatini taqdim etish",
+              "Menejerlar bosqichida murojaatlar yo‘qolish nuqtalarini tahlil qilish",
+              "Markaz tuzilmasiga mos yechim tayyorlash",
+            ],
           },
           {
             initials: "QZ",
             name: "Qorakol Ziyo",
             category: "Ta’lim brendi",
+            accent: "#8b5cf6",
             role: "O‘zbekiston ta’lim bozoridagi yirik o‘yinchi bilan hamkorlikdagi ish.",
+            focus: [
+              "Yirik ta’lim brendi bilan tizimli hamkorlik",
+              "Moliya, to‘lovlar va boshqaruv nazoratining shaffofligiga urg‘u",
+              "Uzoq muddatli hamkorlik aloqalarini qurish",
+            ],
           },
         ],
+      },
+      simulator: {
+        eyebrow: "Interaktiv · EdTech vosita",
+        title: "O‘quv markazi uchun CRM salohiyat simulyatori",
+        subtitle:
+          "Har kuni o‘quv markazlariga thecrm.uz bilan yordam berganim uchun, murojaatlar va jamoa vaqti qayerda tejalishini jonli ko‘rib chiqing.",
+        leadsLabel: "Oyiga kiruvchi murojaatlar",
+        checkLabel: "Kurs o‘rtacha cheki (ming so‘m)",
+        branchesLabel: "Filiallar soni",
+        modulesLabel: "Ulanadigan thecrm.uz modullari",
+        modules: [
+          { id: "aiCalls", label: "AI-qo‘ng‘iroqlar va skript nazorati", boost: 0.06, hours: 14 },
+          { id: "socialBot", label: "Telegram / Instagram 24/7 avtojavob", boost: 0.07, hours: 18 },
+          { id: "payments", label: "To‘lovlar (Click / Payme) va qarzdorlik nazorati", boost: 0.04, hours: 12 },
+        ],
+        resultTitle: "Avtomatlashtirishning taxminiy samarasi",
+        resLeadsLabel: "Saqlab qolingan lidlar / oy",
+        resHoursLabel: "Tejalgan jamoa vaqti / oy",
+        resHoursUnit: "soat",
+        resRevLabel: "Qo‘shimcha daromad salohiyati / oy",
+        resRevUnit: "mln so‘m",
+        funnelBefore: "Tizimsiz hisob",
+        funnelAfter: "CRM avtomatlashtirish bilan",
+        disclaimer:
+          "* Ko‘rgazmali taxminiy model. Aniq hisob-kitob o‘quv markazingizning qisqa auditidan so‘ng tayyorlanadi.",
+        ctaBtn: "Hisobni Sarvarga yuborish",
+        prefillTemplate:
+          "Salom, Sarvar! Saytingdagi simulyatorda o‘quv markazimiz uchun hisobladim: ~{leads} lid/oy, chek {check} ming so‘m, filial: {branches}. thecrm.uz haqida gaplashsak.",
       },
       about: {
         eyebrow: "Men haqimda",
@@ -597,19 +760,48 @@ window.PORTFOLIO_DATA = {
         ],
       },
       contact: {
-        eyebrow: "Aloqa",
+        eyebrow: "Aloqa va tezkor xabar",
         title: "Muloqot, loyihalar va biznes tanishuvlar uchun ochiqman",
         subtitle:
-          "Agar o‘quv markazingizda thecrm.uz orqali savdoni tizimlashtirmoqchi bo‘lsangiz yoki hamkorlik taklifingiz bo‘lsa — qulay usulda bog‘laning.",
+          "Quyidan mavzuni tanlang va qisqa xabar yozing — Telegram yoki Email orqali darhol yuborishga tayyor bo‘ladi.",
         callBtn: "Qo‘ng‘iroq qilish",
         telegramBtn: "Telegramda yozish",
         copyBtn: "Nusxalash",
         copiedToast: "Buferga nusxalandi",
+        composerTitle: "Tezkor xabar",
+        composerTopics: [
+          { id: "crm", label: "thecrm.uz ulash", draft: "Salom, Sarvar! O‘quv markazimiz uchun thecrm.uz tizimini joriy etishni muhokama qilmoqchiman." },
+          { id: "collab", label: "Hamkorlik / Loyiha", draft: "Salom, Sarvar! Hamkorlik bo‘yicha qiziqarli taklifim bor, bog‘lansak bo‘ladimi?" },
+          { id: "network", label: "Tanishuv", draft: "Salom, Sarvar! Portfolio saytingni ko‘rdim, tanishganimdan xursandman." },
+          { id: "video", label: "Video / Kontent", draft: "Salom, Sarvar! Video suratga olish va montaj bo‘yicha masala bor edi." },
+        ],
+        composerPlaceholder: "Qisqa xabar yozing yoki yuqoridan mavzu tanlang...",
+        composerSendTg: "Telegramga o‘tish (matn nusxalanadi)",
+        composerSendMail: "Email orqali yuborish",
+        composerCopiedTg: "Matn nusxalandi — Telegram ochilmoqda!",
         cards: [
           { label: "Telefon", value: "+998 33 006 70 06", copyValue: "+998330067006", href: "tel:+998330067006" },
           { label: "Email", value: "tursunovsarvar23@gmail.com", copyValue: "tursunovsarvar23@gmail.com", href: "mailto:tursunovsarvar23@gmail.com" },
           { label: "Manzil", value: "Toshkent (C-5), O‘zbekiston", copyValue: "Tashkent, C5, Uzbekistan" },
           { label: "Kompaniya", value: "thecrm.uz — O‘quv markazlari uchun CRM", href: "https://thecrm.uz", external: true },
+        ],
+      },
+      cmd: {
+        placeholder: "Tezkor buyruq: 3D-rejim, bo‘lim, til, aloqa...",
+        empty: "Hech narsa topilmadi",
+        footerHint: "Esc — yopish · Enter — bajarish",
+        actions: [
+          { id: "go-clients", group: "Navigatsiya", label: "3D Mijozlar ekotizimiga o‘tish" },
+          { id: "go-simulator", group: "Navigatsiya", label: "CRM-simulyatorni ochish" },
+          { id: "go-experience", group: "Navigatsiya", label: "Karyera yo‘lini ko‘rish" },
+          { id: "go-contact", group: "Navigatsiya", label: "Aloqa va tezkor xabar bo‘limi" },
+          { id: "3d-orbital", group: "3D-Sahna", label: "3D-shakl: Kvant Yadro" },
+          { id: "3d-network", group: "3D-Sahna", label: "3D-shakl: CRM-Tarmoq" },
+          { id: "3d-vortex", group: "3D-Sahna", label: "3D-shakl: O‘sish voronkasi" },
+          { id: "toggle-theme", group: "Interfeys", label: "Yorug‘ / qorong‘i mavzuni almashtirish" },
+          { id: "copy-phone", group: "Aloqa", label: "Telefonni nusxalash (+998 33 006 70 06)" },
+          { id: "copy-email", group: "Aloqa", label: "Emailni nusxalash (tursunovsarvar23@gmail.com)" },
+          { id: "print-pdf", group: "Rezyume", label: "PDF rezyumeni chop etish / saqlash" },
         ],
       },
       footer: {
@@ -619,15 +811,17 @@ window.PORTFOLIO_DATA = {
     },
 
     en: {
-      metaTitle: "Sarvar Tursunov — B2B Sales & EdTech | thecrm.uz",
+      metaTitle: "Sarvar Tursunov — 3D Interactive Portfolio | B2B Sales & EdTech · thecrm.uz",
       brandName: "Sarvar Tursunov",
       nav: {
-        clients: "Clients",
+        clients: "3D Clients",
+        simulator: "CRM Simulator",
         about: "About",
         experience: "Experience",
         skills: "Skills",
         contact: "Contact",
         cta: "Get in touch",
+        cmdHint: "Search",
       },
       hero: {
         badge: "B2B Sales · thecrm.uz · Tashkent",
@@ -637,12 +831,21 @@ window.PORTFOLIO_DATA = {
         subtext:
           "From early financial independence, high-standard hospitality at Amirsoy Resort, and shift leadership at Teriyaki Bistro to EdTech sales with leading educational brands.",
         primaryCta: "Get in touch",
-        secondaryCta: "Career journey",
-        printCta: "PDF / Print",
+        secondaryCta: "3D Client Ecosystem",
+        printCta: "PDF",
         cardRoleLabel: "Current role",
         cardRoleValue: "Sales · thecrm.uz",
         cardLocationLabel: "Based in",
         cardLocationValue: "Tashkent, Uzbekistan",
+        cardStatusLive: "Open to connect",
+        sceneLabel: "3D Scene:",
+        sceneModes: [
+          { id: "orbital", label: "Core" },
+          { id: "network", label: "CRM Grid" },
+          { id: "vortex", label: "Funnel" },
+        ],
+        scenePulseBtn: "Pulse",
+        sceneHint: "Move cursor or click canvas to trigger a 3D shockwave",
       },
       metrics: [
         {
@@ -663,36 +866,92 @@ window.PORTFOLIO_DATA = {
         },
       ],
       clients: {
-        eyebrow: "Featured Clients & Partners",
+        eyebrow: "Interactive 3D Ecosystem",
         title: "Companies I have worked with",
         subtitle:
-          "Collaborating with major educational brands in Uzbekistan to build structured sales and operational clarity.",
+          "Drag the 3D galaxy 360° and click any glowing hub to inspect collaboration focus within thecrm.uz.",
+        dragHint: "Drag 3D scene 360° · Click any node",
+        spotlightEyebrow: "Selected Client",
+        focusLabel: "Collaboration Focus",
+        spotlightCta: "Discuss a similar project",
         items: [
           {
             initials: "NS",
             name: "Nekov School",
             category: "EdTech",
+            accent: "#3b82f6",
             role: "B2B sales communication, product presentation, and CRM onboarding alignment with thecrm.uz.",
+            focus: [
+              "Discovering core bottlenecks in lead tracking and class scheduling",
+              "Presenting sales automation and real-time analytics capabilities",
+              "Direct executive communication with the project team",
+            ],
           },
           {
             initials: "MS",
             name: "My School",
             category: "School Network",
+            accent: "#06b6d4",
             role: "Working with a major educational brand on CRM adoption and sales workflow structure.",
+            focus: [
+              "Structuring inbound lead pipelines across student inquiries",
+              "Aligning optimal thecrm.uz setup to operational needs",
+              "Supporting scalable CRM adoption dialogue",
+            ],
           },
           {
             initials: "GE",
             name: "Grant Edu",
             category: "Learning Center",
+            accent: "#10b981",
             role: "Negotiations and partnership communication around digitalizing center operations.",
+            focus: [
+              "Leading B2B negotiations and articulating clear CRM value",
+              "Mapping lead drop-off points across manager handoffs",
+              "Tailoring demos to the center's actual business structure",
+            ],
           },
           {
             initials: "QZ",
             name: "Qorakol Ziyo",
             category: "Education",
+            accent: "#8b5cf6",
             role: "Account work with one of Uzbekistan's recognized educational organizations.",
+            focus: [
+              "Partner-level engagement with a major education brand",
+              "Focus on financial transparency, payments, and oversight",
+              "Building long-term trust and partnership momentum",
+            ],
           },
         ],
+      },
+      simulator: {
+        eyebrow: "Interactive · EdTech Tool",
+        title: "Learning Center CRM Impact Simulator",
+        subtitle:
+          "Since I work with educational centers daily at thecrm.uz, explore interactively where leads and team hours are typically unlocked.",
+        leadsLabel: "Monthly inbound leads",
+        checkLabel: "Average course fee (k UZS)",
+        branchesLabel: "Number of branches",
+        modulesLabel: "Active thecrm.uz modules",
+        modules: [
+          { id: "aiCalls", label: "AI Voice Calls & Script Analytics", boost: 0.06, hours: 14 },
+          { id: "socialBot", label: "Telegram / Instagram 24/7 Auto-Replies", boost: 0.07, hours: 18 },
+          { id: "payments", label: "Click / Payme Payment Tracking", boost: 0.04, hours: 12 },
+        ],
+        resultTitle: "Estimated Automation Potential",
+        resLeadsLabel: "Recovered leads / mo",
+        resHoursLabel: "Team hours saved / mo",
+        resHoursUnit: "hrs",
+        resRevLabel: "Potential added revenue / mo",
+        resRevUnit: "M UZS",
+        funnelBefore: "Manual tracking",
+        funnelAfter: "With CRM automation",
+        disclaimer:
+          "* Illustrative potential model. I prepare exact figures after a quick audit of your learning center's actual workflow.",
+        ctaBtn: "Send estimate to Sarvar",
+        prefillTemplate:
+          "Hi Sarvar! I tried your CRM simulator: ~{leads} leads/mo, avg fee {check}k UZS, {branches} branch(es). Let's discuss thecrm.uz!",
       },
       about: {
         eyebrow: "About Me",
@@ -900,19 +1159,48 @@ window.PORTFOLIO_DATA = {
         ],
       },
       contact: {
-        eyebrow: "Contact",
+        eyebrow: "Contact & Quick Connect",
         title: "Open to conversations, partnerships, and new opportunities",
         subtitle:
-          "Looking to streamline your learning center's sales with thecrm.uz, or interested in collaborating? Reach out directly — I respond promptly.",
+          "Pick a topic below and write a quick note — it prepares your message directly for Telegram or Email.",
         callBtn: "Call directly",
         telegramBtn: "Message on Telegram",
         copyBtn: "Copy",
         copiedToast: "Copied to clipboard",
+        composerTitle: "Quick Message",
+        composerTopics: [
+          { id: "crm", label: "thecrm.uz Demo", draft: "Hi Sarvar! I'd love to discuss implementing thecrm.uz for our learning center." },
+          { id: "collab", label: "Partnership / Project", draft: "Hi Sarvar! I have a project/collaboration opportunity I'd like to discuss." },
+          { id: "network", label: "Networking", draft: "Hi Sarvar! Checked out your 3D portfolio — great to connect!" },
+          { id: "video", label: "Video / Content", draft: "Hi Sarvar! I wanted to ask about video filming & editing." },
+        ],
+        composerPlaceholder: "Write a short message or select a topic above...",
+        composerSendTg: "Open Telegram (copies text)",
+        composerSendMail: "Send via Email",
+        composerCopiedTg: "Message copied — opening Telegram!",
         cards: [
           { label: "Phone", value: "+998 33 006 70 06", copyValue: "+998330067006", href: "tel:+998330067006" },
           { label: "Email", value: "tursunovsarvar23@gmail.com", copyValue: "tursunovsarvar23@gmail.com", href: "mailto:tursunovsarvar23@gmail.com" },
           { label: "Location", value: "Tashkent (C5), Uzbekistan", copyValue: "Tashkent, C5, Uzbekistan" },
           { label: "Company", value: "thecrm.uz — CRM for Educational Centers", href: "https://thecrm.uz", external: true },
+        ],
+      },
+      cmd: {
+        placeholder: "Quick command: 3D mode, section, theme, contacts...",
+        empty: "No matching commands",
+        footerHint: "Esc to close · Enter to run",
+        actions: [
+          { id: "go-clients", group: "Navigate", label: "Jump to 3D Client Ecosystem" },
+          { id: "go-simulator", group: "Navigate", label: "Open EdTech CRM Simulator" },
+          { id: "go-experience", group: "Navigate", label: "View Career Timeline" },
+          { id: "go-contact", group: "Navigate", label: "Jump to Contact & Quick Message" },
+          { id: "3d-orbital", group: "3D Scene", label: "3D Mode: Quantum Core" },
+          { id: "3d-network", group: "3D Scene", label: "3D Mode: CRM Network Grid" },
+          { id: "3d-vortex", group: "3D Scene", label: "3D Mode: Growth Funnel Vortex" },
+          { id: "toggle-theme", group: "Interface", label: "Toggle Dark / Light Theme" },
+          { id: "copy-phone", group: "Contact", label: "Copy Phone (+998 33 006 70 06)" },
+          { id: "copy-email", group: "Contact", label: "Copy Email (tursunovsarvar23@gmail.com)" },
+          { id: "print-pdf", group: "Resume", label: "Print / Save PDF Resume" },
         ],
       },
       footer: {

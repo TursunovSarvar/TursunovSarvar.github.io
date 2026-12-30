@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Сарвар Турсунов — B2B Продажи &amp; EdTech | thecrm.uz</title>
+  <title>Сарвар Турсунов — 3D Портфолио | B2B Продажи &amp; EdTech · thecrm.uz</title>
   <meta
     name="description"
-    content="Персональный сайт и портфолио Сарвара Турсунова — специалиста по B2B-продажам в thecrm.uz, Ташкент. Опыт работы с Nekov School, My School, Grant Edu, Qorakol Ziyo."
+    content="Интерактивное 3D-портфолио Сарвара Турсунова — специалиста по B2B-продажам в thecrm.uz, Ташкент. Опыт работы с Nekov School, My School, Grant Edu, Qorakol Ziyo."
   />
-  <meta property="og:title" content="Сарвар Турсунов — B2B Продажи &amp; EdTech" />
+  <meta property="og:title" content="Сарвар Турсунов — 3D Портфолио | B2B Продажи &amp; EdTech" />
   <meta
     property="og:description"
     content="Помогаю образовательным центрам Узбекистана системно расти и автоматизировать продажи с помощью thecrm.uz."
@@ -27,7 +27,15 @@
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
 
-  <!-- Sticky Navigation -->
+  <!-- Top Scroll Progress Beam -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <!-- Subtle Desktop Ambient Cursor Glow -->
+  <div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navigation -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Sarvar Tursunov">
@@ -36,7 +44,8 @@
       </a>
 
       <nav class="nav-desktop" aria-label="Primary navigation">
-        <a href="#clients" class="nav-link" data-i18n="nav.clients">Клиенты</a>
+        <a href="#clients" class="nav-link" data-i18n="nav.clients">3D Клиенты</a>
+        <a href="#simulator" class="nav-link" data-i18n="nav.simulator">CRM-Симулятор</a>
         <a href="#about" class="nav-link" data-i18n="nav.about">Обо мне</a>
         <a href="#experience" class="nav-link" data-i18n="nav.experience">Опыт</a>
         <a href="#skills" class="nav-link" data-i18n="nav.skills">Навыки</a>
@@ -44,6 +53,21 @@
       </nav>
 
       <div class="header-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          id="cmdOpenBtn"
+          aria-label="Открыть быстрое меню команд"
+          title="Ctrl + K"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="cmd-trigger-text" data-i18n="nav.cmdHint">Команды</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
         <div class="lang-switch" role="group" aria-label="Выбор языка">
           <button type="button" class="lang-btn is-active" data-lang="ru" aria-pressed="true">RU</button>
           <button type="button" class="lang-btn" data-lang="uz" aria-pressed="false">UZ</button>
@@ -55,7 +79,7 @@
           class="icon-btn theme-toggle"
           id="themeToggle"
           aria-label="Переключить тему"
-          title="Светлая / тёмная тема"
+          title="Тёмная / светлая тема"
         >
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -66,7 +90,7 @@
           </svg>
         </button>
 
-        <a href="#contact" class="btn btn-primary btn-sm header-cta" data-i18n="nav.cta">Связаться</a>
+        <a href="#contact" class="btn btn-primary btn-sm header-cta btn-magnetic" data-i18n="nav.cta">Связаться</a>
 
         <button
           type="button"
@@ -92,7 +116,8 @@
     <!-- Mobile Navigation Drawer -->
     <div class="mobile-nav" id="mobileNav" hidden>
       <div class="container mobile-nav-inner">
-        <a href="#clients" class="mobile-nav-link" data-i18n="nav.clients">Клиенты</a>
+        <a href="#clients" class="mobile-nav-link" data-i18n="nav.clients">3D Клиенты</a>
+        <a href="#simulator" class="mobile-nav-link" data-i18n="nav.simulator">CRM-Симулятор</a>
         <a href="#about" class="mobile-nav-link" data-i18n="nav.about">Обо мне</a>
         <a href="#experience" class="mobile-nav-link" data-i18n="nav.experience">Опыт</a>
         <a href="#skills" class="mobile-nav-link" data-i18n="nav.skills">Навыки</a>
@@ -102,9 +127,14 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
+    <!-- Hero Section with Live Interactive 3D WebGL Stage -->
     <section class="hero">
-      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-ambient" aria-hidden="true">
+        <div class="ambient-orb orb-1"></div>
+        <div class="ambient-orb orb-2"></div>
+      </div>
+      <canvas id="heroCanvas3D" class="hero-canvas-3d" aria-hidden="true"></canvas>
+
       <div class="container hero-grid">
         <div class="hero-content reveal">
           <div class="status-pill">
@@ -120,69 +150,213 @@
           </p>
 
           <p class="hero-sub" data-i18n="hero.subtext">
-            Прошел путь от ранней самостоятельности, высокого сервиса в Amirsoy Resort и управления сменами в Teriyaki Bistro до продаж в EdTech и работы с ведущими учебными центрами страны.
+            Прошел путь от ранней самостоятельности, высокого сервиса в Amirsoy Resort и управления сменами в Teriyaki Bistro до продаж в EdTech и работы с крупными учебными центрами страны.
           </p>
 
           <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary" data-i18n="hero.primaryCta">Связаться со мной</a>
-            <a href="#experience" class="btn btn-secondary" data-i18n="hero.secondaryCta">Карьерный путь</a>
+            <a href="#contact" class="btn btn-primary btn-magnetic" data-i18n="hero.primaryCta">Связаться со мной</a>
+            <a href="#clients" class="btn btn-secondary btn-magnetic" data-i18n="hero.secondaryCta">3D-Экосистема клиентов</a>
             <button type="button" class="btn btn-ghost print-btn" id="printResumeBtn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 9V2h12v7"></path>
                 <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
                 <rect x="6" y="14" width="12" height="8"></rect>
               </svg>
-              <span data-i18n="hero.printCta">PDF / Печать</span>
+              <span data-i18n="hero.printCta">PDF</span>
             </button>
+          </div>
+
+          <!-- Interactive 3D Formation Switcher Dock -->
+          <div class="scene-dock" aria-label="Управление 3D-сценой">
+            <div class="scene-dock-top">
+              <span class="scene-dock-label">
+                <span class="scene-live-chip">3D WebGL</span>
+                <span data-i18n="hero.sceneLabel">3D-сцена:</span>
+              </span>
+              <div class="scene-mode-group" id="sceneModeGroup" role="group"></div>
+              <button type="button" class="scene-pulse-btn" id="scenePulseBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span data-i18n="hero.scenePulseBtn">Импульс</span>
+              </button>
+            </div>
+            <p class="scene-dock-hint" data-i18n="hero.sceneHint">
+              Двигай курсор или кликни по фону для 3D-волны
+            </p>
           </div>
         </div>
 
+        <!-- 3D Holographic Tilt Portrait Card -->
         <aside class="hero-visual reveal" aria-label="Портрет Сарвара Турсунова">
-          <div class="portrait-frame">
-            <div class="portrait-media">
-              <img
-                src="assets/sarvar-photo.jpg"
-                alt="Сарвар Турсунов — портрет"
-                width="600"
-                height="600"
-                loading="eager"
-              />
-            </div>
-            <div class="portrait-meta">
-              <div class="portrait-meta-row">
-                <span class="portrait-meta-label" data-i18n="hero.cardRoleLabel">Текущая роль</span>
-                <span class="portrait-meta-value" data-i18n="hero.cardRoleValue">Sales Manager · thecrm.uz</span>
+          <div class="portrait-stage" id="portraitTiltCard">
+            <div class="portrait-frame">
+              <div class="portrait-glare" aria-hidden="true"></div>
+              <div class="portrait-floating-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span data-i18n="hero.cardStatusLive">Открыт к диалогу</span>
               </div>
-              <div class="portrait-meta-divider" aria-hidden="true"></div>
-              <div class="portrait-meta-row">
-                <span class="portrait-meta-label" data-i18n="hero.cardLocationLabel">Локация</span>
-                <span class="portrait-meta-value" data-i18n="hero.cardLocationValue">Ташкент, Узбекистан</span>
+              <div class="portrait-media">
+                <img
+                  src="assets/sarvar-photo.jpg"
+                  alt="Сарвар Турсунов — портрет"
+                  width="600"
+                  height="600"
+                  loading="eager"
+                />
+              </div>
+              <div class="portrait-meta">
+                <div class="portrait-meta-row">
+                  <span class="portrait-meta-label" data-i18n="hero.cardRoleLabel">Текущая роль</span>
+                  <span class="portrait-meta-value" data-i18n="hero.cardRoleValue">Продажи · thecrm.uz</span>
+                </div>
+                <div class="portrait-meta-divider" aria-hidden="true"></div>
+                <div class="portrait-meta-row">
+                  <span class="portrait-meta-label" data-i18n="hero.cardLocationLabel">Локация</span>
+                  <span class="portrait-meta-value" data-i18n="hero.cardLocationValue">Ташкент, Узбекистан</span>
+                </div>
               </div>
             </div>
           </div>
         </aside>
       </div>
 
-      <!-- Key Anchors Bar -->
-      <div class="container">
+      <!-- Key Anchors Strip -->
+      <div class="container hero-metrics-wrap">
         <div class="metrics-strip reveal" id="metricsStrip"></div>
       </div>
     </section>
 
-    <!-- Key Clients Band -->
+    <!-- Interactive 3D Client Ecosystem Section -->
     <section class="section section-clients" id="clients">
       <div class="container">
         <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="clients.eyebrow">Ключевые проекты и клиенты</span>
+          <span class="eyebrow" data-i18n="clients.eyebrow">Интерактивная 3D-экосистема</span>
           <div class="section-head-row">
             <h2 class="section-title" data-i18n="clients.title">Компании, с которыми я работал</h2>
             <p class="section-desc" data-i18n="clients.subtitle">
-              В рамках работы в thecrm.uz веду переговоры и сопровождаю крупные образовательные бренды Узбекистана.
+              Покрути 3D-сеть мышкой и кликни по любому узлу — покажу направление взаимодействия в рамках thecrm.uz.
             </p>
           </div>
         </div>
 
+        <div class="ecosystem-layout reveal">
+          <div class="ecosystem-stage-card">
+            <div class="ecosystem-hud-hint">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span data-i18n="clients.dragHint">Потяни 3D-сцену на 360° · Кликни по узлу</span>
+            </div>
+            <canvas id="ecosystemCanvas3D" class="ecosystem-canvas-3d"></canvas>
+            <div id="ecosystemLabels" class="ecosystem-labels" aria-label="Узлы клиентов"></div>
+          </div>
+
+          <aside class="client-spotlight glow-card" id="clientSpotlight" aria-live="polite"></aside>
+        </div>
+
         <div class="clients-grid reveal" id="clientsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive EdTech CRM Potential Simulator -->
+    <section class="section section-tinted" id="simulator">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="simulator.eyebrow">Интерактив · EdTech-инструмент</span>
+          <div class="section-head-row">
+            <h2 class="section-title" data-i18n="simulator.title">Симулятор потенциала CRM для учебного центра</h2>
+            <p class="section-desc" data-i18n="simulator.subtitle">
+              Поскольку я ежедневно помогаю учебным центрам с thecrm.uz, посмотри вживую, где обычно теряются заявки и время команды.
+            </p>
+          </div>
+        </div>
+
+        <div class="sim-grid reveal">
+          <div class="sim-controls glow-card">
+            <div class="sim-field">
+              <div class="sim-field-head">
+                <label for="simLeads" data-i18n="simulator.leadsLabel">Входящих заявок в месяц</label>
+                <span class="sim-val-badge" id="simLeadsVal">400</span>
+              </div>
+              <input type="range" id="simLeads" min="100" max="2000" step="50" value="400" class="sim-slider" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-head">
+                <label for="simCheck" data-i18n="simulator.checkLabel">Средний чек за курс (тыс. сум)</label>
+                <span class="sim-val-badge" id="simCheckVal">700</span>
+              </div>
+              <input type="range" id="simCheck" min="300" max="2500" step="50" value="700" class="sim-slider" />
+            </div>
+
+            <div class="sim-field">
+              <div class="sim-field-head">
+                <label for="simBranches" data-i18n="simulator.branchesLabel">Количество филиалов</label>
+                <span class="sim-val-badge" id="simBranchesVal">2</span>
+              </div>
+              <input type="range" id="simBranches" min="1" max="10" step="1" value="2" class="sim-slider" />
+            </div>
+
+            <div class="sim-modules-wrap">
+              <span class="sim-modules-title" data-i18n="simulator.modulesLabel">Подключаемые модули thecrm.uz</span>
+              <div class="sim-modules" id="simModules"></div>
+            </div>
+          </div>
+
+          <div class="sim-output glow-card">
+            <div class="sim-output-head">
+              <h3 class="sim-output-title" data-i18n="simulator.resultTitle">Ориентировочный эффект автоматизации</h3>
+              <span class="sim-live-tag">Live Model</span>
+            </div>
+
+            <div class="sim-kpis">
+              <div class="sim-kpi">
+                <span class="sim-kpi-value" id="simResLeads">+48</span>
+                <span class="sim-kpi-label" data-i18n="simulator.resLeadsLabel">Спасённых лидов / мес</span>
+              </div>
+              <div class="sim-kpi">
+                <span class="sim-kpi-value" id="simResHours">68 ч</span>
+                <span class="sim-kpi-label" data-i18n="simulator.resHoursLabel">Экономия времени / мес</span>
+              </div>
+              <div class="sim-kpi sim-kpi-highlight">
+                <span class="sim-kpi-value" id="simResRev">+33.6 млн</span>
+                <span class="sim-kpi-label" data-i18n="simulator.resRevLabel">Потенциал доп. выручки / мес</span>
+              </div>
+            </div>
+
+            <div class="sim-funnel-bars">
+              <div class="funnel-row">
+                <div class="funnel-row-head">
+                  <span data-i18n="simulator.funnelBefore">Без системной CRM</span>
+                  <strong id="simConvBefore">18%</strong>
+                </div>
+                <div class="funnel-track">
+                  <div class="funnel-fill funnel-fill-muted" id="simBarBefore" style="width: 45%"></div>
+                </div>
+              </div>
+              <div class="funnel-row">
+                <div class="funnel-row-head">
+                  <span data-i18n="simulator.funnelAfter">С автоматизацией</span>
+                  <strong id="simConvAfter">30%</strong>
+                </div>
+                <div class="funnel-track">
+                  <div class="funnel-fill funnel-fill-accent" id="simBarAfter" style="width: 78%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-footer">
+              <p class="sim-disclaimer" data-i18n="simulator.disclaimer">
+                * Ориентировочная модель для наглядной демонстрации. Точный расчет делаю после короткого аудита вашего учебного центра.
+              </p>
+              <button type="button" class="btn btn-primary btn-magnetic" id="simSendBtn" data-i18n="simulator.ctaBtn">
+                Отправить расчет Сарвару
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -191,13 +365,13 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow" data-i18n="about.eyebrow">Обо мне</span>
-          <h2 class="section-title" data-i18n="about.title">Опыт, построенный на практике, а не на теории</h2>
+          <h2 class="section-title" data-i18n="about.title">Опыт, построенный на практике и ранней самостоятельности</h2>
         </div>
 
         <div class="about-grid">
           <div class="about-story reveal" id="aboutStory"></div>
 
-          <aside class="profile-card reveal" aria-label="Ключевые данные">
+          <aside class="profile-card glow-card reveal" aria-label="Ключевые данные">
             <h3 class="profile-card-title" data-i18n="about.cardTitle">Краткий профиль</h3>
             <dl class="profile-facts" id="profileFacts"></dl>
           </aside>
@@ -205,7 +379,7 @@
       </div>
     </section>
 
-    <!-- Career Journey / Timeline -->
+    <!-- Career Journey / Interactive Timeline -->
     <section class="section section-tinted" id="experience">
       <div class="container">
         <div class="section-head reveal">
@@ -220,7 +394,12 @@
 
         <div class="filter-bar reveal" id="timelineFilters" role="tablist" aria-label="Фильтр опыта"></div>
 
-        <div class="timeline" id="timelineList"></div>
+        <div class="timeline" id="timelineWrap">
+          <div class="timeline-track" aria-hidden="true">
+            <div class="timeline-track-fill" id="timelineProgress"></div>
+          </div>
+          <div class="timeline-list" id="timelineList"></div>
+        </div>
       </div>
     </section>
 
@@ -239,7 +418,7 @@
 
         <div class="skills-grid reveal" id="skillsGrid"></div>
 
-        <div class="languages-panel reveal">
+        <div class="languages-panel glow-card reveal">
           <div class="languages-head">
             <div>
               <h3 class="languages-title" data-i18n="languages.title">Языки коммуникации</h3>
@@ -254,35 +433,55 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact & Quick Message Builder -->
     <section class="section section-contact" id="contact">
       <div class="container">
         <div class="contact-shell reveal">
-          <div class="contact-intro">
-            <span class="eyebrow eyebrow-light" data-i18n="contact.eyebrow">Контакты</span>
+          <div class="contact-left">
+            <span class="eyebrow eyebrow-light" data-i18n="contact.eyebrow">Контакты и быстрая связь</span>
             <h2 class="contact-title" data-i18n="contact.title">Открыт к диалогу, проектам и деловым знакомствам</h2>
             <p class="contact-desc" data-i18n="contact.subtitle">
-              Нужна консультация по внедрению CRM для учебного центра, обсуждение сотрудничества или предложения по проектам? Напишите или позвоните напрямую — отвечаю оперативно.
+              Выбери тему ниже, напиши пару строк — сообщение сразу подготовится для отправки в Telegram или на Email.
             </p>
 
-            <div class="contact-primary-actions">
-              <a href="tel:+998330067006" class="btn btn-contrast">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                </svg>
-                <span data-i18n="contact.callBtn">Позвонить</span>
-              </a>
-              <a href="https://t.me/+998330067006" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 2 11 13"></path>
-                  <path d="M22 2 15 22l-4-9-9-4 20-7z"></path>
-                </svg>
-                <span data-i18n="contact.telegramBtn">Написать в Telegram</span>
-              </a>
+            <!-- Interactive Quick Message Builder -->
+            <div class="composer-box">
+              <div class="composer-head">
+                <span class="composer-title" data-i18n="contact.composerTitle">Быстрое сообщение</span>
+              </div>
+              <div class="composer-topics" id="composerTopics"></div>
+              <textarea
+                id="composerInput"
+                class="composer-input"
+                rows="3"
+                placeholder="Напиши короткое сообщение или выбери тему выше..."
+              ></textarea>
+              <div class="composer-actions">
+                <button type="button" class="btn btn-contrast btn-magnetic" id="composerTgBtn">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 2 11 13"></path>
+                    <path d="M22 2 15 22l-4-9-9-4 20-7z"></path>
+                  </svg>
+                  <span data-i18n="contact.composerSendTg">В Telegram (текст скопируется)</span>
+                </button>
+                <button type="button" class="btn btn-outline-light" id="composerMailBtn">
+                  <span data-i18n="contact.composerSendMail">Отправить на Email</span>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="contact-cards" id="contactCards"></div>
+          <div class="contact-right">
+            <div class="contact-cards" id="contactCards"></div>
+            <div class="contact-quick-call">
+              <a href="tel:+998330067006" class="btn btn-outline-light btn-block">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <span data-i18n="contact.callBtn">Позвонить</span> · +998 33 006 70 06
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -301,10 +500,34 @@
     </div>
   </footer>
 
-  <!-- Toast notification for copy feedback -->
+  <!-- Command Palette (Ctrl+K / Cmd+K) -->
+  <div class="cmd-backdrop" id="cmdPalette" hidden aria-hidden="true">
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Быстрые команды">
+      <div class="cmd-search-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="cmdInput" class="cmd-input" autocomplete="off" />
+        <button type="button" class="cmd-esc" id="cmdCloseBtn">ESC</button>
+      </div>
+      <div class="cmd-list" id="cmdList" role="listbox"></div>
+      <div class="cmd-footer">
+        <span data-i18n="cmd.footerHint">Esc — закрыть · Enter — выполнить</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
+  <!-- Three.js WebGL Engine (jsDelivr primary + cdnjs automatic fallback) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"
+    onerror="this.onerror=null;var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';document.head.appendChild(s);"
+  ></script>
   <script src="data.js"></script>
+  <script src="scene3d.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
