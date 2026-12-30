@@ -18,7 +18,7 @@
   const state = {
     lang: getInitialLang(),
     theme: getInitialTheme(),
-    hero3dMode: "orbital",
+    avatarAction: "cruise",
     selectedClient: 0,
     filter: "all",
     sim: {
@@ -145,16 +145,16 @@
   }
 
   function renderSceneDock(locale) {
-    const group = document.getElementById("sceneModeGroup");
-    if (!group) return;
-    group.innerHTML = locale.hero.sceneModes
+    const group = document.getElementById("avatarActionGroup");
+    if (!group || !locale.hero.avatarActions) return;
+    group.innerHTML = locale.hero.avatarActions
       .map(
         (m) => `
         <button
           type="button"
-          class="scene-mode-btn ${state.hero3dMode === m.id ? "is-active" : ""}"
-          data-mode="${escapeHtml(m.id)}"
-          aria-pressed="${state.hero3dMode === m.id}"
+          class="scene-mode-btn ${state.avatarAction === m.id ? "is-active" : ""}"
+          data-action="${escapeHtml(m.id)}"
+          aria-pressed="${state.avatarAction === m.id}"
         >
           ${escapeHtml(m.label)}
         </button>
@@ -164,17 +164,34 @@
 
     group.querySelectorAll(".scene-mode-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        setHero3DMode(btn.dataset.mode);
+        setAvatarAction(btn.dataset.action);
       });
     });
+
+    updateAvatarHudText(locale);
   }
 
-  function setHero3DMode(mode) {
-    state.hero3dMode = mode;
+  function updateAvatarHudText(locale) {
+    const hudText = document.getElementById("avatarHudText");
+    if (!hudText || !locale.hero.avatarStatus) return;
+    hudText.textContent =
+      locale.hero.avatarStatus[state.avatarAction] || locale.hero.avatarStatus.cruise;
+  }
+
+  function setAvatarAction(action) {
+    state.avatarAction = action;
     if (window.Sarvar3D) {
-      window.Sarvar3D.setHeroMode(mode);
+      window.Sarvar3D.setAvatarAction(action);
     }
     renderSceneDock(getLocale());
+    if (action === "trick") {
+      setTimeout(() => {
+        if (state.avatarAction === "trick") {
+          state.avatarAction = "cruise";
+          renderSceneDock(getLocale());
+        }
+      }, 1500);
+    }
   }
 
   function renderMetrics(locale) {
@@ -693,15 +710,15 @@
         break;
       case "3d-orbital":
         window.scrollTo({ top: 0, behavior: "smooth" });
-        setHero3DMode("orbital");
+        setAvatarAction("cruise");
         break;
       case "3d-network":
         window.scrollTo({ top: 0, behavior: "smooth" });
-        setHero3DMode("network");
+        setAvatarAction("work");
         break;
       case "3d-vortex":
         window.scrollTo({ top: 0, behavior: "smooth" });
-        setHero3DMode("vortex");
+        setAvatarAction("trick");
         break;
       case "toggle-theme":
         applyTheme(state.theme === "dark" ? "light" : "dark");
@@ -766,24 +783,22 @@
   }
 
   function initPortrait3DTilt() {
-    const stage = document.getElementById("portraitTiltCard");
-    if (!stage || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) return;
-    const frame = stage.querySelector(".portrait-frame");
-    if (!frame) return;
+    const card = document.getElementById("portraitTiltCard");
+    if (!card || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) return;
 
-    stage.addEventListener("pointermove", (e) => {
-      const rect = stage.getBoundingClientRect();
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
       const px = (e.clientX - rect.left) / rect.width;
       const py = (e.clientY - rect.top) / rect.height;
       const rotY = (px - 0.5) * 14;
       const rotX = (0.5 - py) * 14;
-      frame.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-      frame.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
-      frame.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
+      card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      card.style.setProperty("--gx", `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty("--gy", `${(py * 100).toFixed(1)}%`);
     });
 
-    stage.addEventListener("pointerleave", () => {
-      frame.style.transform = "rotateX(0deg) rotateY(0deg)";
+    card.addEventListener("pointerleave", () => {
+      card.style.transform = "";
     });
   }
 
@@ -1036,6 +1051,10 @@
     if (window.THREE && window.Sarvar3D) {
       window.Sarvar3D.init({
         onSelectClient: (idx) => selectClient(idx, false),
+        onAvatarStatus: (action) => {
+          state.avatarAction = action;
+          renderSceneDock(getLocale());
+        },
       });
       window.Sarvar3D.setTheme(state.theme);
       return;

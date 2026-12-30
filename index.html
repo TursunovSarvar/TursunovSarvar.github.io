@@ -6,7 +6,7 @@
   <title>Сарвар Турсунов — 3D Портфолио | B2B Продажи &amp; EdTech · thecrm.uz</title>
   <meta
     name="description"
-    content="Интерактивное 3D-портфолио Сарвара Турсунова — специалиста по B2B-продажам в thecrm.uz, Ташкент. Опыт работы с Nekov School, My School, Grant Edu, Qorakol Ziyo."
+    content="Интерактивное 3D-портфолио Сарвара Турсунова с летающим 3D-персонажем, 3D-экосистемой клиентов и CRM-симулятором. B2B-продажи в thecrm.uz, Ташкент."
   />
   <meta property="og:title" content="Сарвар Турсунов — 3D Портфолио | B2B Продажи &amp; EdTech" />
   <meta
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Onest:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -64,7 +64,7 @@
             <circle cx="11" cy="11" r="7"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <span class="cmd-trigger-text" data-i18n="nav.cmdHint">Команды</span>
+          <span class="cmd-trigger-text" data-i18n="nav.cmdHint">Поиск</span>
           <kbd>Ctrl K</kbd>
         </button>
 
@@ -127,13 +127,21 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section with Live Interactive 3D WebGL Stage -->
+    <!-- Hero Section with Flying 3D Sarvar Avatar + WebGL Stage -->
     <section class="hero">
       <div class="hero-ambient" aria-hidden="true">
         <div class="ambient-orb orb-1"></div>
         <div class="ambient-orb orb-2"></div>
+        <div class="ambient-orb orb-3"></div>
       </div>
+
       <canvas id="heroCanvas3D" class="hero-canvas-3d" aria-hidden="true"></canvas>
+
+      <!-- Floating 3D-tracked HUD speech tag above Flying Sarvar (desktop) -->
+      <div class="avatar-hud-pin" id="avatarHudPin" aria-hidden="true">
+        <span class="avatar-hud-dot"></span>
+        <span id="avatarHudText">Кликни по мне для сальто 360°</span>
+      </div>
 
       <div class="container hero-grid">
         <div class="hero-content reveal">
@@ -166,14 +174,14 @@
             </button>
           </div>
 
-          <!-- Interactive 3D Formation Switcher Dock -->
-          <div class="scene-dock" aria-label="Управление 3D-сценой">
+          <!-- Interactive 3D Avatar Action Control Deck -->
+          <div class="scene-dock" aria-label="Управление 3D-персонажем">
             <div class="scene-dock-top">
               <span class="scene-dock-label">
-                <span class="scene-live-chip">3D WebGL</span>
-                <span data-i18n="hero.sceneLabel">3D-сцена:</span>
+                <span class="scene-live-chip">3D AVATAR</span>
+                <span data-i18n="hero.sceneLabel">Действие:</span>
               </span>
-              <div class="scene-mode-group" id="sceneModeGroup" role="group"></div>
+              <div class="scene-mode-group" id="avatarActionGroup" role="group"></div>
               <button type="button" class="scene-pulse-btn" id="scenePulseBtn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
@@ -182,40 +190,31 @@
               </button>
             </div>
             <p class="scene-dock-hint" data-i18n="hero.sceneHint">
-              Двигай курсор или кликни по фону для 3D-волны
+              Кликни по 3D-Сарвару для трюка или в любое место фона — он подлетит туда
             </p>
           </div>
         </div>
 
-        <!-- 3D Holographic Tilt Portrait Card -->
-        <aside class="hero-visual reveal" aria-label="Портрет Сарвара Турсунова">
-          <div class="portrait-stage" id="portraitTiltCard">
-            <div class="portrait-frame">
-              <div class="portrait-glare" aria-hidden="true"></div>
-              <div class="portrait-floating-badge">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span data-i18n="hero.cardStatusLive">Открыт к диалогу</span>
-              </div>
-              <div class="portrait-media">
-                <img
-                  src="assets/sarvar-photo.jpg"
-                  alt="Сарвар Турсунов — портрет"
-                  width="600"
-                  height="600"
-                  loading="eager"
-                />
-              </div>
-              <div class="portrait-meta">
-                <div class="portrait-meta-row">
-                  <span class="portrait-meta-label" data-i18n="hero.cardRoleLabel">Текущая роль</span>
-                  <span class="portrait-meta-value" data-i18n="hero.cardRoleValue">Продажи · thecrm.uz</span>
-                </div>
-                <div class="portrait-meta-divider" aria-hidden="true"></div>
-                <div class="portrait-meta-row">
-                  <span class="portrait-meta-label" data-i18n="hero.cardLocationLabel">Локация</span>
-                  <span class="portrait-meta-value" data-i18n="hero.cardLocationValue">Ташкент, Узбекистан</span>
-                </div>
-              </div>
+        <!-- Open 3D Flight Zone + Compact Floating Pilot ID Card -->
+        <aside class="hero-flight-zone reveal" aria-label="Интерактивная зона 3D-персонажа Сарвара">
+          <div class="flight-zone-spacer" aria-hidden="true"></div>
+
+          <div class="pilot-id-card glow-card" id="portraitTiltCard">
+            <div class="portrait-glare" aria-hidden="true"></div>
+            <div class="pilot-id-avatar">
+              <img
+                src="assets/sarvar-photo.jpg"
+                alt="Сарвар Турсунов — портрет"
+                width="600"
+                height="600"
+                loading="eager"
+              />
+              <span class="pilot-live-dot" aria-hidden="true"></span>
+            </div>
+            <div class="pilot-id-info">
+              <span class="pilot-id-code">PILOT · ST-01</span>
+              <strong class="pilot-id-role" data-i18n="hero.cardRoleValue">Продажи · thecrm.uz</strong>
+              <span class="pilot-id-loc" data-i18n="hero.cardLocationValue">Ташкент, Узбекистан</span>
             </div>
           </div>
         </aside>
@@ -372,7 +371,20 @@
           <div class="about-story reveal" id="aboutStory"></div>
 
           <aside class="profile-card glow-card reveal" aria-label="Ключевые данные">
-            <h3 class="profile-card-title" data-i18n="about.cardTitle">Краткий профиль</h3>
+            <div class="profile-card-hero">
+              <img
+                src="assets/sarvar-photo.jpg"
+                alt="Сарвар Турсунов"
+                class="profile-card-photo"
+                width="600"
+                height="600"
+                loading="lazy"
+              />
+              <div>
+                <h3 class="profile-card-title" data-i18n="about.cardTitle">Краткий профиль</h3>
+                <span class="profile-card-sub">Sarvar Tursunov · Tashkent</span>
+              </div>
+            </div>
             <dl class="profile-facts" id="profileFacts"></dl>
           </aside>
         </div>
