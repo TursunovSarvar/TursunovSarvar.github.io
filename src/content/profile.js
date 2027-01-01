@@ -7,8 +7,8 @@
 
   root.ASTRA_PROFILE = {
     contacts: {
-      telegramUrl: "https://t.me/+998330067006",
-      telegramDisplay: "+998 33 006 70 06",
+      telegramUrl: "https://t.me/tibatman5",
+      telegramDisplay: "@tibatman5",
       email: "tursunovsarvar23@gmail.com",
       phoneHref: "+998330067006",
       phoneDisplay: "+998 33 006 70 06",
@@ -86,16 +86,16 @@
       },
       {
         id: "education-ai",
-        period: { ru: "Образование и развитие", uz: "Ta’lim va rivojlanish", en: "Education & AI focus" },
+        period: { ru: "Образование · ТТПУ", uz: "Ta’lim · TTPU", en: "Education · TTPU" },
         title: {
-          ru: "Школа (2024) и вектор в технологии / AI",
-          uz: "Maktab (2024) va texnologiya / AI yo‘nalishi",
-          en: "High school (2024) & AI direction",
+          ru: "ТТПУ (направление AI) и школа (2024)",
+          uz: "TTPU (AI yo‘nalishi) va maktab (2024)",
+          en: "TTPU (Artificial Intelligence) & High School (2024)",
         },
         text: {
-          ru: "Окончил школу в Ташкенте (июнь 2024). Системно изучаю продуктовые процессы, CRM-автоматизацию и прикладной AI. Подробные данные о текущей университетской программе публикуются после сверки дат и формулировки.",
-          uz: "Toshkentda maktabni tamomlaganman (2024-yil iyun). Mahsulot jarayonlari, CRM avtomatlashtirish va amaliy AI yo‘nalishini tizimli o‘rganyapman. Universitet ta’limi bo‘yicha aniq ma’lumotlar sanalar tasdiqlangach joylanadi.",
-          en: "Graduated high school in Tashkent (June 2024). Actively studying product operations, CRM automation, and applied AI. Exact university program details will be published once dates and enrollment phrasing are confirmed.",
+          ru: "Учусь в Туринском политехническом университете в Ташкенте (ТТПУ) по направлению AI; окончил школу в Ташкенте в июне 2024 года. Совмещаю учёбу с B2B-продажами в TheCRM, изучая продуктовые процессы, CRM-автоматизацию и прикладной AI.",
+          uz: "Toshkentdagi Turin politexnika universitetida (TTPU) AI yo‘nalishida tahsil olmoqdaman; 2024-yil iyunda Toshkentda maktabni tamomlaganman. O‘qishni TheCRM’dagi B2B savdo amaliyoti bilan birga olib borib, CRM avtomatlashtirish va amaliy AI yo‘nalishini rivojlantirmoqdaman.",
+          en: "Studying Artificial Intelligence at Turin Polytechnic University in Tashkent (TTPU); graduated high school in Tashkent in June 2024. Combining university studies with B2B sales at TheCRM, focusing on product operations, CRM automation, and applied AI.",
         },
       },
     ],
