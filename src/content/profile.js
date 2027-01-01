@@ -7,8 +7,8 @@
 
   root.ASTRA_PROFILE = {
     contacts: {
-      telegramUrl: "https://t.me/tibatman5",
-      telegramDisplay: "@tibatman5",
+      telegramUrl: "https://t.me/tibatman",
+      telegramDisplay: "@tibatman",
       email: "tursunovsarvar23@gmail.com",
       phoneHref: "+998330067006",
       phoneDisplay: "+998 33 006 70 06",
