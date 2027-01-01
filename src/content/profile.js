@@ -27,9 +27,42 @@
       fallback: "assets/sarvar-photo.jpg",
     },
 
+    triptych: {
+      image: "assets/triptych-journey.jpg",
+      eyebrow: {
+        ru: "ТРИ СРЕДЫ ОПЫТА · АТМОСФЕРНЫЙ КОНТЕКСТ",
+        uz: "TAJRIBANING UCH MUHITI · ATMOSFERA KONTEKSTI",
+        en: "THREE OPERATING ENVIRONMENTS · EDITORIAL CONTEXT",
+      },
+      panels: [
+        {
+          code: "01",
+          title: { ru: "Концертные площадки", uz: "Konsert maydonlari", en: "Live Concert Venues" },
+          sub: { ru: "Съёмка и монтаж · 2021–2024", uz: "Suratga olish va montaj · 2021–2024", en: "Filming & editing · 2021–2024" },
+        },
+        {
+          code: "02",
+          title: { ru: "Amirsoy Resort · Teriyaki", uz: "Amirsoy Resort · Teriyaki", en: "Amirsoy Resort · Teriyaki" },
+          sub: { ru: "Сервис и управление сменой · 2022–2025", uz: "Servis va smena boshqaruvi · 2022–2025", en: "Hospitality & shift ops · 2022–2025" },
+        },
+        {
+          code: "03",
+          title: { ru: "Ташкент · TheCRM", uz: "Toshkent · TheCRM", en: "Tashkent · TheCRM" },
+          sub: { ru: "B2B-продажи EdTech · с мая 2026", uz: "EdTech B2B savdo · 2026-yil maydan", en: "EdTech B2B sales · since May 2026" },
+        },
+      ],
+      note: {
+        ru: "Атмосферные визуальные сцены реальных сред работы; не являются рекламными фото отдельных клиентов.",
+        uz: "Ish muhitlarining atmosferik vizual sahnalari; alohida mijozlarning reklama suratlari emas.",
+        en: "Editorial environmental visuals representing work settings, not client promotional photography.",
+      },
+    },
+
     chapters: [
       {
         id: "early",
+        image: "assets/place-concert.jpg",
+        location: { ru: "Концертные туры · Медиа", uz: "Gastrol konsertlari · Media", en: "Concert Tours · Media" },
         period: { ru: "2018 — 2024", uz: "2018 — 2024", en: "2018 — 2024" },
         title: {
           ru: "Ранняя самостоятельность и медиа",
@@ -44,6 +77,8 @@
       },
       {
         id: "service",
+        image: "assets/place-amirsoy.jpg",
+        location: { ru: "Amirsoy Resort · Teriyaki Bistro", uz: "Amirsoy Resort · Teriyaki Bistro", en: "Amirsoy Resort · Teriyaki Bistro" },
         period: { ru: "2022 — сентябрь 2025", uz: "2022 — 2025-yil sentabr", en: "2022 — September 2025" },
         title: {
           ru: "Сервис и управление сменой",
@@ -58,6 +93,8 @@
       },
       {
         id: "edtech-sales",
+        image: "assets/place-edtech.jpg",
+        location: { ru: "Учебный центр · Ташкент", uz: "O‘quv markazi · Toshkent", en: "Learning Center · Tashkent" },
         period: { ru: "Осень 2025 — весна 2026", uz: "2025-yil kuz — 2026-yil bahor", en: "Autumn 2025 — Spring 2026" },
         title: {
           ru: "Продажи в учебном центре",
@@ -72,6 +109,8 @@
       },
       {
         id: "thecrm",
+        image: "assets/place-tashkent-crm.jpg",
+        location: { ru: "Ташкент · TheCRM (thecrm.uz)", uz: "Toshkent · TheCRM (thecrm.uz)", en: "Tashkent · TheCRM (thecrm.uz)" },
         period: { ru: "С мая 2026", uz: "2026-yil maydan", en: "Since May 2026" },
         title: {
           ru: "B2B-продажи в TheCRM",
@@ -86,6 +125,8 @@
       },
       {
         id: "education-ai",
+        image: "assets/place-ttpu-ai.jpg",
+        location: { ru: "ТТПУ · Artificial Intelligence", uz: "TTPU · Artificial Intelligence", en: "TTPU · Artificial Intelligence" },
         period: { ru: "Образование · ТТПУ", uz: "Ta’lim · TTPU", en: "Education · TTPU" },
         title: {
           ru: "ТТПУ (направление AI) и школа (2024)",
@@ -173,6 +214,7 @@
     ],
 
     creativeLab: {
+      image: "assets/place-concert.jpg",
       title: { ru: "Creative Lab (ранний опыт)", uz: "Creative Lab (avvalgi tajriba)", en: "Creative Lab (earlier background)" },
       text: {
         ru: "В 2021–2024 снимал живые концертные выступления во время гастролей и выполнял частные заказы по видеомонтажу. Сегодня этот опыт помогает делать презентации структурными и наглядными, не отвлекая от основной B2B-специализации.",

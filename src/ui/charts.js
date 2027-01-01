@@ -102,58 +102,57 @@
     </svg>`;
   }
 
-  function renderCaseArt(type) {
+  function renderCaseArt(type, imgHref) {
+    const photoLayer = imgHref
+      ? `<img class="case-art-photo" src="${imgHref}" alt="" loading="lazy" aria-hidden="true"><div class="case-art-scrim" aria-hidden="true"></div>`
+      : "";
     if (type === "pipeline") {
-      return `<svg viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><linearGradient id="cg1" x2="1" y2="1"><stop stop-color="#193335"/><stop offset="1" stop-color="#0b1416"/></linearGradient></defs>
-        <rect width="640" height="280" fill="url(#cg1)"/>
-        <g stroke="#3e6b62" stroke-opacity="0.4" fill="none">
-          <path d="M0 218 L640 124 M0 254 L640 160 M0 176 L640 82 M100 0 L590 280 M210 0 L640 245"/>
+      return `${photoLayer}<svg class="case-art-hud" viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        ${imgHref ? "" : `<defs><linearGradient id="cg1" x2="1" y2="1"><stop stop-color="#193335"/><stop offset="1" stop-color="#0b1416"/></linearGradient></defs><rect width="640" height="280" fill="url(#cg1)"/>`}
+        <g stroke="#b8f3d8" stroke-opacity="0.22" fill="none">
+          <path d="M0 218 L640 124 M0 254 L640 160 M100 0 L590 280"/>
         </g>
-        <g fill="#204345" stroke="#8fc7b0" stroke-width="1.2">
-          <path d="M166 92 L352 46 L468 92 L282 138 Z"/>
-          <path d="M166 92 L282 138 V178 L166 132 Z"/>
-          <path d="M282 138 L468 92 V132 L282 178 Z"/>
-          <path d="M236 146 L330 182 L446 154 V186 L330 214 L236 178 Z"/>
-        </g>
-        <path d="M118 68 L256 112 L350 88 L442 122 L526 110" stroke="#b8f3d8" stroke-width="3" fill="none"/>
-        <path d="M256 112 Q284 166 306 206" stroke="#ff817c" stroke-width="2" stroke-dasharray="5 4" fill="none"/>
-        <circle cx="526" cy="110" r="6" fill="#d4ff9c"/>
-        <circle cx="306" cy="206" r="5" fill="#ff817c"/>
-        <text x="24" y="256" fill="#b8f3d8" font-size="11" font-family="JetBrains Mono, monospace">ARTIFACT 01 · PIPELINE &amp; FOLLOW-UP</text>
+        <path d="M64 112 L214 146 L338 118 L452 142 L566 106" stroke="#b8f3d8" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M214 146 Q248 186 274 218" stroke="#ff817c" stroke-width="2.2" stroke-dasharray="5 4" fill="none"/>
+        <circle cx="64" cy="112" r="4.5" fill="#b8f3d8"/>
+        <circle cx="214" cy="146" r="4.5" fill="#b8f3d8"/>
+        <circle cx="338" cy="118" r="4.5" fill="#b8f3d8"/>
+        <circle cx="452" cy="142" r="4.5" fill="#b8f3d8"/>
+        <circle cx="566" cy="106" r="6" fill="#d4ff9c"/>
+        <circle cx="274" cy="218" r="5" fill="#ff817c"/>
+        <rect x="20" y="236" width="276" height="26" rx="5" fill="rgba(11,16,18,0.78)" stroke="rgba(184,243,216,0.32)"/>
+        <text x="32" y="253" fill="#b8f3d8" font-size="11" font-family="JetBrains Mono, monospace">ARTIFACT 01 · PIPELINE &amp; FOLLOW-UP</text>
       </svg>`;
     }
     if (type === "reconciliation") {
-      // V05: Two interlocking translucent graphite data plates with amber seam
-      return `<svg viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="520" height="220" fill="#101f22"/>
-        <g stroke="#7ab39f" fill="#1c383b" stroke-width="1.2">
-          <path d="M68 54 L256 20 L344 52 L156 86 Z"/>
-          <path d="M68 54 L156 86 V140 L68 108 Z"/>
-          <path d="M156 86 L344 52 V106 L156 140 Z"/>
+      return `${photoLayer}<svg class="case-art-hud" viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        ${imgHref ? "" : `<rect width="520" height="220" fill="#101f22"/>`}
+        <g stroke="#b8f3d8" fill="rgba(17,33,36,0.52)" stroke-width="1.3">
+          <path d="M72 64 L236 34 L318 62 L154 92 Z"/>
         </g>
-        <g stroke="#f3bf76" fill="rgba(68,54,36,0.72)" stroke-width="1.4">
-          <path d="M178 96 L366 62 L454 94 L266 128 Z"/>
-          <path d="M178 96 L266 128 V178 L178 146 Z"/>
-          <path d="M266 128 L454 94 V144 L266 178 Z"/>
+        <g stroke="#f3bf76" fill="rgba(34,28,18,0.58)" stroke-width="1.4">
+          <path d="M188 104 L352 74 L434 102 L270 132 Z"/>
         </g>
-        <line x1="178" y1="96" x2="344" y2="66" stroke="#f3bf76" stroke-width="2.5"/>
-        <text x="22" y="200" fill="#b8f3d8" font-size="11" font-family="JetBrains Mono, monospace">ARTIFACT 02 · DATA RECONCILIATION</text>
+        <line x1="188" y1="104" x2="318" y2="62" stroke="#f3bf76" stroke-width="2.4" stroke-dasharray="4 3"/>
+        <circle cx="188" cy="104" r="4.5" fill="#f3bf76"/>
+        <circle cx="318" cy="62" r="4.5" fill="#b8f3d8"/>
+        <rect x="18" y="180" width="252" height="25" rx="5" fill="rgba(11,16,18,0.78)" stroke="rgba(184,243,216,0.32)"/>
+        <text x="29" y="196" fill="#b8f3d8" font-size="10.5" font-family="JetBrains Mono, monospace">ARTIFACT 02 · DATA RECONCILIATION</text>
       </svg>`;
     }
-    // V06: Abstract isometric classroom plan with marked vs unmarked status
-    return `<svg viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="520" height="220" fill="#112124"/>
-      <g transform="translate(150 24)">
-        <rect width="220" height="148" rx="8" fill="#1a3438" stroke="#6aa08e" stroke-width="1.2"/>
+    return `${photoLayer}<svg class="case-art-hud" viewBox="0 0 520 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      ${imgHref ? "" : `<rect width="520" height="220" fill="#112124"/>`}
+      <g transform="translate(274 20)">
+        <rect width="224" height="114" rx="8" fill="rgba(11,16,18,0.76)" stroke="rgba(184,243,216,0.38)" stroke-width="1.2"/>
         <g fill="#b8f3d8">
-          <circle cx="42" cy="40" r="10"/><circle cx="88" cy="40" r="10"/><circle cx="134" cy="40" r="10"/><circle cx="180" cy="40" r="10"/>
-          <circle cx="42" cy="96" r="10"/><circle cx="88" cy="96" r="10"/><circle cx="180" cy="96" r="10"/>
+          <circle cx="38" cy="34" r="8"/><circle cx="84" cy="34" r="8"/><circle cx="130" cy="34" r="8"/><circle cx="176" cy="34" r="8"/>
+          <circle cx="38" cy="72" r="8"/><circle cx="84" cy="72" r="8"/><circle cx="176" cy="72" r="8"/>
         </g>
-        <circle cx="134" cy="96" r="10" fill="none" stroke="#f3bf76" stroke-width="3" stroke-dasharray="4 3"/>
-        <text x="110" y="132" text-anchor="middle" fill="#adc0bc" font-size="10" font-family="JetBrains Mono, monospace">● MARKED   ○ UNMARKED ≠ ABSENT</text>
+        <circle cx="130" cy="72" r="8" fill="none" stroke="#f3bf76" stroke-width="2.8" stroke-dasharray="3.5 2.5"/>
+        <text x="112" y="100" text-anchor="middle" fill="#d3e3de" font-size="9.5" font-family="JetBrains Mono, monospace">● MARKED   ○ UNMARKED ≠ ABSENT</text>
       </g>
-      <text x="22" y="200" fill="#b8f3d8" font-size="11" font-family="JetBrains Mono, monospace">ARTIFACT 03 · ATTENDANCE LOG CONTROL</text>
+      <rect x="18" y="180" width="268" height="25" rx="5" fill="rgba(11,16,18,0.78)" stroke="rgba(184,243,216,0.32)"/>
+      <text x="29" y="196" fill="#b8f3d8" font-size="10.5" font-family="JetBrains Mono, monospace">ARTIFACT 03 · ATTENDANCE LOG CONTROL</text>
     </svg>`;
   }
 

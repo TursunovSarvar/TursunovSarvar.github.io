@@ -12,6 +12,7 @@
       category: "sales",
       featured: true,
       artType: "pipeline",
+      image: "assets/place-tashkent-crm.jpg",
       status: "discussion", // discussion | demo | pilot | implementation | support | completed | unknown
       asOf: "2027-01",
       publishCompany: false,
@@ -105,6 +106,7 @@
       category: "operations",
       featured: false,
       artType: "reconciliation",
+      image: "assets/place-edtech.jpg",
       status: "demo",
       asOf: "2027-01",
       publishCompany: false,
@@ -198,6 +200,7 @@
       category: "discipline",
       featured: false,
       artType: "attendance",
+      image: "assets/place-ttpu-ai.jpg",
       status: "demo",
       asOf: "2027-01",
       publishCompany: false,

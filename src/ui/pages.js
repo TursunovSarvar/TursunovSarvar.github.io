@@ -7,6 +7,63 @@
   const Shell = root.ASTRA_SHELL;
   const Charts = root.ASTRA_CHARTS;
 
+  /* ---------- Reusable Triptych & Chapter Visual Helpers ---------- */
+  function renderTriptychBanner() {
+    const T = root.ASTRA_PROFILE.triptych;
+    if (!T) return "";
+    return `
+      <figure class="triptych-banner">
+        <div class="triptych-frame">
+          <img src="${Shell.esc(Shell.url(T.image))}" width="1400" height="933" alt="${Shell.esc(Shell.pick(T.eyebrow))}" loading="lazy">
+          <div class="triptych-scrim" aria-hidden="true"></div>
+          <div class="triptych-top-tag">
+            <span class="tag"><span class="dot"></span> ${Shell.esc(Shell.pick(T.eyebrow))}</span>
+          </div>
+          <div class="triptych-captions">
+            ${T.panels
+              .map(
+                (p) => `
+                <div class="triptych-cap">
+                  <span class="mono">${Shell.esc(p.code)}</span>
+                  <strong>${Shell.esc(Shell.pick(p.title))}</strong>
+                  <span>${Shell.esc(Shell.pick(p.sub))}</span>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+        <figcaption class="triptych-note">${Shell.esc(Shell.pick(T.note))}</figcaption>
+      </figure>
+    `;
+  }
+
+  function renderCareerChaptersHtml(chapters) {
+    return chapters
+      .map(
+        (ch) => `
+        <article class="career-chapter">
+          <div class="chapter-meta-col">
+            <span class="mono">${Shell.esc(Shell.pick(ch.period))}</span>
+            ${
+              ch.image
+                ? `<div class="chapter-thumb">
+                    <img src="${Shell.esc(Shell.url(ch.image))}" width="1200" height="675" alt="${Shell.esc(Shell.pick(ch.location || ch.title))}" loading="lazy">
+                    <span class="chapter-loc-tag">${Shell.esc(Shell.pick(ch.location))}</span>
+                  </div>`
+                : ""
+            }
+          </div>
+          <div>
+            <h3>${Shell.esc(Shell.pick(ch.title))}</h3>
+            <p>${Shell.esc(Shell.pick(ch.text))}</p>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
   /* ---------- Reusable Story Widget («Одна заявка. Два исхода») ---------- */
   function mountStoryWidget(container) {
     if (!container) return;
@@ -445,7 +502,7 @@
           const stText = L.work.statusMap[c.status] || c.status;
           return `
             <article class="case-card ${c.featured ? "is-featured" : ""}">
-              <div class="case-art">${Charts.renderCaseArt(c.artType)}</div>
+              <div class="case-art">${Charts.renderCaseArt(c.artType, c.image ? Shell.url(c.image) : "")}</div>
               <div class="case-body">
                 <div class="case-meta-row">
                   <span class="tag">${Shell.esc(Shell.pick(c.tag))}</span>
@@ -502,32 +559,23 @@
         `;
         const resumeHref = Shell.url(P.contacts.resumeByLang[Shell.state.lang] || P.contacts.resumeByLang.ru);
         careerMount.innerHTML = `
-          <div class="editorial-portrait-card">
-            <picture>
-              <source type="image/webp" srcset="${Shell.esc(Shell.url(P.portrait.webp480))} 480w, ${Shell.esc(Shell.url(P.portrait.webp600))} 600w">
-              <img src="${Shell.esc(Shell.url(P.portrait.fallback))}" width="600" height="600" alt="${Shell.esc(L.meta.siteName)}" loading="lazy">
-            </picture>
-            <div class="editorial-portrait-caption">
-              <span class="eyebrow">SARVAR TURSUNOV</span>
-              <h3>${Shell.esc(L.meta.siteName)}</h3>
-              <p>${Shell.esc(L.about.portraitCaption)}</p>
-              <a class="btn btn-primary btn-sm" style="margin-top:14px" href="${Shell.esc(resumeHref)}" download>${Shell.esc(L.about.resumeBtn)} ↓</a>
+          ${renderTriptychBanner()}
+          <div class="career-layout">
+            <div class="editorial-portrait-card">
+              <picture>
+                <source type="image/webp" srcset="${Shell.esc(Shell.url(P.portrait.webp480))} 480w, ${Shell.esc(Shell.url(P.portrait.webp600))} 600w">
+                <img src="${Shell.esc(Shell.url(P.portrait.fallback))}" width="600" height="600" alt="${Shell.esc(L.meta.siteName)}" loading="lazy">
+              </picture>
+              <div class="editorial-portrait-caption">
+                <span class="eyebrow">SARVAR TURSUNOV</span>
+                <h3>${Shell.esc(L.meta.siteName)}</h3>
+                <p>${Shell.esc(L.about.portraitCaption)}</p>
+                <a class="btn btn-primary btn-sm" style="margin-top:14px" href="${Shell.esc(resumeHref)}" download>${Shell.esc(L.about.resumeBtn)} ↓</a>
+              </div>
             </div>
-          </div>
-          <div>
-            ${P.chapters
-              .map(
-                (ch) => `
-                <article class="career-chapter">
-                  <span class="mono">${Shell.esc(Shell.pick(ch.period))}</span>
-                  <div>
-                    <h3>${Shell.esc(Shell.pick(ch.title))}</h3>
-                    <p>${Shell.esc(Shell.pick(ch.text))}</p>
-                  </div>
-                </article>
-              `
-              )
-              .join("")}
+            <div>
+              ${renderCareerChaptersHtml(P.chapters)}
+            </div>
           </div>
         `;
       }
@@ -761,7 +809,7 @@
                 .map(
                   (c) => `
                   <article class="case-card ${items.length === 3 && c.featured ? "is-featured" : ""}">
-                    <div class="case-art">${Charts.renderCaseArt(c.artType)}</div>
+                    <div class="case-art">${Charts.renderCaseArt(c.artType, c.image ? Shell.url(c.image) : "")}</div>
                     <div class="case-body">
                       <div class="case-meta-row">
                         <span class="tag">${Shell.esc(Shell.pick(c.tag))}</span>
@@ -827,7 +875,7 @@
         </section>
         <section class="section surface-paper">
           <div class="wrap">
-            <div class="case-art" style="height:280px;border-radius:12px;margin-bottom:32px">${Charts.renderCaseArt(c.artType)}</div>
+            <div class="case-art" style="height:310px;border-radius:12px;margin-bottom:32px">${Charts.renderCaseArt(c.artType, c.image ? Shell.url(c.image) : "")}</div>
             <div class="article-prose">
               <dl class="case-dl" style="border-top-width:2px">
                 <div><dt>${Shell.esc(lbl.role)}</dt><dd><strong>${Shell.esc(Shell.pick(c.role))}</strong></dd></div>
@@ -959,6 +1007,7 @@
         </section>
         <section class="section surface-paper">
           <div class="wrap">
+            ${renderTriptychBanner()}
             <div class="career-layout">
               <div class="editorial-portrait-card">
                 <picture>
@@ -973,19 +1022,7 @@
                 </div>
               </div>
               <div>
-                ${P.chapters
-                  .map(
-                    (ch) => `
-                    <article class="career-chapter">
-                      <span class="mono">${Shell.esc(Shell.pick(ch.period))}</span>
-                      <div>
-                        <h3>${Shell.esc(Shell.pick(ch.title))}</h3>
-                        <p>${Shell.esc(Shell.pick(ch.text))}</p>
-                      </div>
-                    </article>
-                  `
-                  )
-                  .join("")}
+                ${renderCareerChaptersHtml(P.chapters)}
               </div>
             </div>
           </div>
@@ -1022,7 +1059,12 @@
                     .join("")}
                 </ul>
               </div>
-              <div class="comp-card">
+              <div class="comp-card creative-card">
+                ${
+                  P.creativeLab.image
+                    ? `<div class="creative-photo"><img src="${Shell.esc(Shell.url(P.creativeLab.image))}" width="1200" height="675" alt="${Shell.esc(Shell.pick(P.creativeLab.title))}" loading="lazy"></div>`
+                    : ""
+                }
                 <span class="eyebrow">CREATIVE LAB</span>
                 <h3 style="margin:10px 0">${Shell.esc(Shell.pick(P.creativeLab.title))}</h3>
                 <p>${Shell.esc(Shell.pick(P.creativeLab.text))}</p>
