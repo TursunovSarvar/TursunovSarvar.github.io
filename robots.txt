@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tursunovsarvar.github.io/sitemap.xml

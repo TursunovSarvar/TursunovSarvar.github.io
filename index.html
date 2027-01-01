@@ -1,296 +1,226 @@
-<!DOCTYPE html>
-<html lang="ru">
+<!doctype html>
+<html lang="ru" data-base="./" data-page="home">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Сарвар Турсунов — B2B-продажи в TheCRM, Ташкент</title>
-  <meta name="description" content="Работал в отделе продаж учебного центра. Теперь помогаю учебным центрам вести заявки в TheCRM от первого звонка до оплаты.">
+  <title>Сарвар Турсунов — B2B-продажи TheCRM для учебных центров</title>
+  <meta name="description" content="Сарвар Турсунов — B2B-продажи TheCRM для учебных центров Узбекистана. Интерактивные аналитические лаборатории воронки, прогноза кассы и операционного аудита.">
+  <meta name="theme-color" content="#0B1012">
+  <link rel="canonical" href="https://tursunovsarvar.github.io/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Сарвар Турсунов — B2B-продажи в TheCRM">
-  <meta property="og:description" content="Помогаю учебным центрам вести заявки в TheCRM от первого звонка до оплаты.">
-  <meta property="og:image" content="https://tursunovsarvar.github.io/assets/sarvar-photo.jpg">
-  <meta name="theme-color" content="#F8F7F2">
+  <meta property="og:site_name" content="Сарвар Турсунов · ASTRA">
+  <meta property="og:title" content="Сарвар Турсунов — B2B-продажи TheCRM для учебных центров">
+  <meta property="og:description" content="Порядок в заявках, расписании и оплатах учебного центра: симулятор воронки, прогноз на 6–12 месяцев и аудит красных флагов.">
+  <meta property="og:url" content="https://tursunovsarvar.github.io/">
+  <meta property="og:image" content="https://tursunovsarvar.github.io/assets/og-astra.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="uz_UZ">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Сарвар Турсунов — B2B-продажи TheCRM">
+  <meta name="twitter:description" content="Симулятор воронки, прогноз кассы и аудит операционной дисциплины для руководителей учебных центров.">
+  <meta name="twitter:image" content="https://tursunovsarvar.github.io/assets/og-astra.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/sarvar-portrait-600.webp" type="image/webp">
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700;800&family=PT+Serif:ital,wght@0,400;1,400&display=swap">
+
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/components.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Sarvar Tursunov",
+    "alternateName": "Сарвар Турсунов",
+    "url": "https://tursunovsarvar.github.io/",
+    "image": "https://tursunovsarvar.github.io/assets/sarvar-photo.jpg",
+    "jobTitle": "B2B Sales — Educational Center CRM",
+    "worksFor": {
+      "@type": "Organization",
+      "name": "TheCRM",
+      "url": "https://thecrm.uz/"
+    },
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Turin Polytechnic University in Tashkent (TTPU)"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tashkent",
+      "addressCountry": "UZ"
+    },
+    "knowsLanguage": ["Uzbek", "Russian", "English"],
+    "email": "mailto:tursunovsarvar23@gmail.com",
+    "telephone": "+998330067006",
+    "sameAs": [
+      "https://t.me/tibatman",
+      "https://thecrm.uz/"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="header.skip">Перейти к содержанию</a>
+  <a class="skip-link" href="#pageMain">Перейти к содержанию</a>
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgress"></div></div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="#top" aria-label="Сарвар Турсунов — в начало" data-i18n-aria="header.home">ST</a>
+  <header class="site-header" id="siteHeader"></header>
 
-      <nav class="nav" aria-label="Основное меню" data-i18n-aria="header.navLabel">
-        <ul class="nav-list">
-          <li><a href="#projects" data-i18n="nav.projects">Проекты</a></li>
-          <li><a href="#about" data-i18n="nav.about">Обо мне</a></li>
-          <li><a href="#contact" data-i18n="nav.contact">Контакты</a></li>
-        </ul>
-      </nav>
-
-      <div class="lang" role="group" aria-label="Язык" data-i18n-aria="header.langLabel">
-        <a class="lang-link" href="?lang=ru" data-lang="ru" hreflang="ru" aria-current="true">RU</a>
-        <a class="lang-link" href="?lang=uz" data-lang="uz" hreflang="uz">UZ</a>
-        <a class="lang-link" href="?lang=en" data-lang="en" hreflang="en">EN</a>
-      </div>
-
-      <div class="header-mobile">
-        <button type="button" class="lang-current" id="langCurrent" aria-controls="mobileMenu" aria-expanded="false" aria-label="Язык: RU" data-i18n-aria="header.langCurrent">RU</button>
-        <button type="button" class="menu-btn" id="menuBtn" aria-controls="mobileMenu" aria-expanded="false" data-i18n="header.menu">Меню</button>
+  <noscript>
+    <div class="noscript-banner">
+      <div class="wrap">
+        <strong>Сарвар Турсунов — B2B-продажи TheCRM (Ташкент, Узбекистан).</strong>
+        Для интерактивных расчётов и 3D-сцен включите JavaScript. Прямые контакты:
+        <a href="https://t.me/tibatman">Telegram (@tibatman)</a> ·
+        <a href="mailto:tursunovsarvar23@gmail.com">tursunovsarvar23@gmail.com</a> ·
+        <a href="./assets/sarvar-tursunov-resume-ru.pdf">Резюме PDF (RU)</a> ·
+        <a href="https://thecrm.uz/">thecrm.uz</a>
       </div>
     </div>
+  </noscript>
 
-    <div class="mobile-menu" id="mobileMenu" hidden>
-      <div class="container">
-        <nav aria-label="Основное меню" data-i18n-aria="header.navLabel">
-          <ul class="mobile-nav-list">
-            <li><a href="#projects" data-i18n="nav.projects">Проекты</a></li>
-            <li><a href="#about" data-i18n="nav.about">Обо мне</a></li>
-            <li><a href="#contact" data-i18n="nav.contact">Контакты</a></li>
-          </ul>
-        </nav>
-        <div class="lang lang-mobile" role="group" aria-label="Язык" data-i18n-aria="header.langLabel">
-          <a class="lang-link" href="?lang=ru" data-lang="ru" hreflang="ru" aria-current="true">RU</a>
-          <a class="lang-link" href="?lang=uz" data-lang="uz" hreflang="uz">UZ</a>
-          <a class="lang-link" href="?lang=en" data-lang="en" hreflang="en">EN</a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <main id="main">
-    <!-- Первый экран -->
-    <section class="hero" id="top" aria-labelledby="heroTitle">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <p class="eyebrow" data-i18n="hero.eyebrow">B2B-продажи / TheCRM / Ташкент</p>
-          <h1 class="hero-name" id="heroTitle">
-            <span data-i18n="hero.first">Сарвар</span>
-            <span data-i18n="hero.last">Турсунов</span>
-          </h1>
-          <p class="hero-lead" data-i18n="hero.lead">Я работал в отделе продаж учебного центра. Теперь помогаю таким командам вести заявки в TheCRM от первого звонка до оплаты.</p>
+  <main id="pageMain" tabindex="-1">
+    <!-- 4.1 HERO + SCENE A (ASTRA CORE) -->
+    <section class="hero" aria-label="Главный экран">
+      <div class="wrap hero-grid">
+        <div class="hero-copy" id="heroCopyMount">
+          <div class="eyebrow"><span class="dot"></span> ТАШКЕНТ · B2B-ПРОДАЖИ THECRM · С МАЯ 2026</div>
+          <h1>Сарвар<br><em>Турсунов</em></h1>
+          <p class="hero-lead">Помогаю учебным центрам Узбекистана наводить порядок в заявках, расписании и оплатах через TheCRM.</p>
+          <p class="hero-desc">Работаю с руководителями напрямую: разбираю текущую воронку, показываю сценарии на чистых данных и помогаю подготовить команду к внедрению без завышенных обещаний.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://t.me/+998330067006" data-contact="telegram" target="_blank" rel="noopener" data-i18n="hero.telegram">Написать в Telegram</a>
-            <a class="text-link hero-more-desktop" href="#projects" data-i18n="hero.projects">Смотреть проекты</a>
+            <a class="btn btn-primary" href="#lab">Проверить воронку в Lab ↗</a>
+            <a class="btn btn-ghost" href="./method/">Как я провожу разбор</a>
           </div>
         </div>
 
-        <figure class="hero-photo">
-          <picture>
-            <source type="image/webp" srcset="assets/sarvar-portrait-480.webp 480w, assets/sarvar-portrait-600.webp 600w" sizes="(min-width: 900px) 40vw, (min-width: 600px) 480px, 100vw">
-            <img src="assets/sarvar-photo.jpg" width="600" height="600" alt="Сарвар Турсунов, портрет" data-i18n-alt="hero.photoAlt" fetchpriority="high" decoding="async">
-          </picture>
-        </figure>
-
-        <a class="text-link hero-more-mobile" href="#projects" data-i18n="hero.projects">Смотреть проекты</a>
-      </div>
-    </section>
-
-    <!-- Проекты (старые ссылки #clients ведут сюда) -->
-    <section class="section" id="projects" aria-labelledby="projectsTitle">
-      <span class="legacy-anchor" id="clients" aria-hidden="true"></span>
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title" id="projectsTitle" data-i18n="projects.title">Проекты</h2>
-          <p class="section-intro" data-i18n="projects.intro">Что я делаю сам, на какой стадии работа и что это подтверждает.</p>
-        </div>
-
-        <!-- Содержимое собирается из data.js. Ниже — русская версия для браузеров без JavaScript. -->
-        <div class="project-list" id="projectList">
-          <article class="project">
-            <div class="project-body">
-              <p class="project-meta"><span>С мая 2026</span><span>Отвечаю за продажи</span></p>
-              <h3 class="project-name">TheCRM</h3>
-              <p class="project-sub"><a href="https://thecrm.uz" target="_blank" rel="noopener">CRM для учебных центров</a></p>
-              <dl class="project-facts">
-                <div><dt>Задача</dt><dd>Учебные центры теряют заявки между первым звонком и оплатой: договорились перезвонить — и забыли. Моя задача — показать руководителю, как TheCRM закрывает эти разрывы, и довести разговор до решения.</dd></div>
-                <div><dt>Что я делаю</dt><dd><ol><li>Разбираю с руководителем, как сейчас проходит заявка: кто берёт трубку, где записывается следующий шаг, когда приходит оплата.</li><li>Показываю тот же путь в TheCRM на тестовых данных и отвечаю на вопросы команды центра.</li></ol></dd></div>
-                <div><dt>Стадия</dt><dd>Текущая работа: переговоры и презентации. Результаты отдельных центров не публикую без их согласия.</dd></div>
-              </dl>
-              <p class="project-note">Учебные центры, с которыми я работал: Nekov School, My School, Grant Edu, Qorakol Ziyo.</p>
-            </div>
-            <figure class="project-figure">
-              <ol class="lead-path">
-                <li>Звонок</li>
-                <li>Заявка</li>
-                <li class="is-key">Задача на перезвон</li>
-                <li>Пробное занятие</li>
-                <li>Оплата</li>
-              </ol>
-              <figcaption>Путь заявки, который я разбираю с центрами. Схема, не снимок экрана.</figcaption>
-            </figure>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Учебный пример (старые ссылки #simulator ведут сюда) -->
-    <section class="section section-alt" id="example" aria-labelledby="exampleTitle">
-      <span class="legacy-anchor" id="simulator" aria-hidden="true"></span>
-      <div class="container example-grid">
-        <div class="example-intro">
-          <p class="eyebrow" data-i18n="example.label">Учебный пример</p>
-          <h2 class="example-quote" id="exampleTitle" data-i18n="example.quote">«Сейчас неудобно. Перезвоните завтра в шесть».</h2>
-          <p class="section-intro" data-i18n="example.intro">Одна вымышленная заявка на курс английского. Переключайте шаги и посмотрите, где она может потеряться.</p>
-
-          <div class="steps" id="exampleTabs" aria-label="Шаги примера" data-i18n-aria="example.stepsLabel">
-            <button type="button" class="step-tab" id="step-tab-1" data-step="1"><span class="step-num" aria-hidden="true">1</span><span data-i18n="example.tabs.s1">Заявка</span></button>
-            <button type="button" class="step-tab" id="step-tab-2" data-step="2"><span class="step-num" aria-hidden="true">2</span><span data-i18n="example.tabs.s2">Задача</span></button>
-            <button type="button" class="step-tab" id="step-tab-3" data-step="3"><span class="step-num" aria-hidden="true">3</span><span data-i18n="example.tabs.s3">Звонок</span></button>
+        <div class="core-stage" id="coreStageEl">
+          <canvas role="img" aria-label="ASTRA CORE — 4-слойная архитектура операционной системы учебного центра"></canvas>
+          <div class="stage-hud-top">
+            <span class="tag"><span class="dot"></span> ASTRA CORE · 3D</span>
+            <span class="mono">01—04 LAYERS</span>
           </div>
-        </div>
-
-        <div class="example-panels">
-          <!-- Шаг 1 -->
-          <div class="example-panel" id="step-panel-1">
-            <h3 class="panel-title"><span class="step-num" aria-hidden="true">1</span><span data-i18n="example.tabs.s1">Заявка</span></h3>
-            <div class="lead-card">
-              <div class="lead-card-head"><span data-i18n="example.card.id">Заявка №1042</span><span class="tag" data-i18n="example.label">Учебный пример</span></div>
-              <dl class="lead-fields">
-                <div><dt data-i18n="example.card.courseLabel">Курс</dt><dd data-i18n="example.card.course">Английский язык, ребёнок 12 лет</dd></div>
-                <div><dt data-i18n="example.card.contactLabel">Контакт</dt><dd data-i18n="example.card.contact">Родитель — Нилуфар</dd></div>
-                <div><dt data-i18n="example.card.statusLabel">Статус</dt><dd data-i18n="example.s1.status">Просит перезвонить</dd></div>
-                <div class="field-empty"><dt data-i18n="example.card.nextLabel">Следующий звонок</dt><dd><span class="empty-value" data-i18n="example.card.notSet">Не указан</span></dd></div>
-              </dl>
+          <div class="stage-hud-bottom">
+            <div>
+              <h3 id="coreTitle">01 · Поток обращений</h3>
+              <p id="coreDesc">Звонки, соцсети и сайт попадают в единую очередь с ответственным и сроком первого контакта.</p>
             </div>
-            <p class="panel-text"><strong data-i18n="example.s1.riskLabel">Риск:</strong> <span data-i18n="example.s1.text">Родитель попросил перезвонить завтра в шесть, но время следующего звонка нигде не записано. Заявка держится только на памяти администратора: родитель ждёт звонка, а в списке дел его нет.</span></p>
-            <div class="panel-actions js-only">
-              <button type="button" class="btn btn-secondary" data-go="2" data-i18n="example.s1.next">Дальше: поставить задачу</button>
-            </div>
-          </div>
-
-          <!-- Шаг 2 -->
-          <div class="example-panel" id="step-panel-2">
-            <h3 class="panel-title"><span class="step-num" aria-hidden="true">2</span><span data-i18n="example.tabs.s2">Задача</span></h3>
-            <div class="lead-card">
-              <div class="lead-card-head"><span data-i18n="example.card.id">Заявка №1042</span><span class="tag" data-i18n="example.label">Учебный пример</span></div>
-              <dl class="lead-fields">
-                <div><dt data-i18n="example.card.courseLabel">Курс</dt><dd data-i18n="example.card.course">Английский язык, ребёнок 12 лет</dd></div>
-                <div><dt data-i18n="example.card.contactLabel">Контакт</dt><dd data-i18n="example.card.contact">Родитель — Нилуфар</dd></div>
-                <div><dt data-i18n="example.card.statusLabel">Статус</dt><dd data-i18n="example.s2.status">Ждёт звонка</dd></div>
-                <div class="field-filled"><dt data-i18n="example.card.nextLabel">Следующий звонок</dt><dd data-i18n="example.s2.due">Завтра, 18:00</dd></div>
-              </dl>
-              <div class="task-block">
-                <p class="task-block-title" data-i18n="example.s2.taskLabel">Задача</p>
-                <dl>
-                  <div><dt data-i18n="example.s2.topicLabel">Тема</dt><dd data-i18n="example.s2.topic">Подобрать вечернюю группу</dd></div>
-                  <div><dt data-i18n="example.s2.ownerLabel">Ответственный</dt><dd data-i18n="example.s2.owner">Администратор Малика</dd></div>
-                  <div><dt data-i18n="example.s2.dueLabel">Срок</dt><dd data-i18n="example.s2.due">Завтра, 18:00</dd></div>
-                </dl>
-              </div>
-            </div>
-            <p class="panel-text" data-i18n="example.s2.text">Вместо заметки в голове — задача с ответственным и сроком. Завтра в 18:00 она будет в списке у Малики, даже если смена выдастся тяжёлой.</p>
-            <div class="panel-actions js-only">
-              <button type="button" class="btn btn-secondary" data-go="3" data-i18n="example.s2.next">Дальше: звонок</button>
-            </div>
-          </div>
-
-          <!-- Шаг 3 -->
-          <div class="example-panel" id="step-panel-3">
-            <h3 class="panel-title"><span class="step-num" aria-hidden="true">3</span><span data-i18n="example.tabs.s3">Звонок</span></h3>
-            <div class="lead-card">
-              <div class="lead-card-head"><span data-i18n="example.card.id">Заявка №1042</span><span class="tag" data-i18n="example.label">Учебный пример</span></div>
-              <dl class="lead-fields">
-                <div><dt data-i18n="example.card.courseLabel">Курс</dt><dd data-i18n="example.card.course">Английский язык, ребёнок 12 лет</dd></div>
-                <div><dt data-i18n="example.card.contactLabel">Контакт</dt><dd data-i18n="example.card.contact">Родитель — Нилуфар</dd></div>
-                <div><dt data-i18n="example.card.statusLabel">Статус</dt><dd data-i18n="example.s3.status">Записан на пробное занятие</dd></div>
-                <div><dt data-i18n="example.s3.resultLabel">Итог звонка</dt><dd data-i18n="example.s3.result">Родитель выбрал пробное занятие в вечерней группе</dd></div>
-              </dl>
-              <div class="task-block">
-                <p class="task-block-title" data-i18n="example.s3.newTaskLabel">Новая задача</p>
-                <dl>
-                  <div><dt data-i18n="example.s2.topicLabel">Тема</dt><dd data-i18n="example.s3.newTask">Подтвердить визит</dd></div>
-                  <div><dt data-i18n="example.s2.ownerLabel">Ответственный</dt><dd data-i18n="example.s2.owner">Администратор Малика</dd></div>
-                  <div><dt data-i18n="example.s2.dueLabel">Срок</dt><dd data-i18n="example.s3.newDue">За день до занятия</dd></div>
-                </dl>
-              </div>
-            </div>
-            <p class="panel-text" data-i18n="example.s3.text">Звонок состоялся вовремя, и следующий шаг снова записан. Заявка не останавливается, пока не дойдёт до оплаты.</p>
-            <div class="panel-actions">
-              <a class="text-link" href="https://t.me/+998330067006" data-contact="telegram" target="_blank" rel="noopener" data-i18n="example.s3.discuss">Обсудить мой процесс</a>
-              <button type="button" class="btn btn-secondary js-only" data-go="1" data-i18n="example.s3.restart">В начало</button>
+            <div class="layer-pills" role="group" aria-label="Слои ASTRA CORE">
+              <button type="button" class="layer-pill" data-layer="0" aria-pressed="true">01</button>
+              <button type="button" class="layer-pill" data-layer="1" aria-pressed="false">02</button>
+              <button type="button" class="layer-pill" data-layer="2" aria-pressed="false">03</button>
+              <button type="button" class="layer-pill" data-layer="3" aria-pressed="false">04</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Обо мне (старые ссылки #experience и #skills ведут сюда) -->
-    <section class="section" id="about" aria-labelledby="aboutTitle">
-      <div class="container about-grid">
-        <div class="about-main">
-          <h2 class="section-title" id="aboutTitle" data-i18n="about.title">Обо мне</h2>
-          <p class="about-intro" data-i18n="about.intro">Я начинал в сервисе: ресторан, кофейня на курорте Amirsoy, касса и смены в Teriyaki Bistro. Потом полгода продавал курсы в учебном центре — консультировал учеников и родителей. Поэтому в TheCRM я говорю с администраторами на одном языке: сам сидел на их месте.</p>
+    <!-- PROOF STRIP -->
+    <section class="proof-band" aria-label="Ключевой контекст">
+      <div class="wrap proof-band-inner" id="proofBandMount"></div>
+    </section>
 
-          <span class="legacy-anchor" id="experience" aria-hidden="true"></span>
-          <span class="legacy-anchor" id="skills" aria-hidden="true"></span>
-          <ol class="stages">
-            <li class="stage">
-              <p class="stage-period" data-i18n="about.s1.period">2022 — сентябрь 2025</p>
-              <div>
-                <h3 class="stage-title" data-i18n="about.s1.title">Сервис и управление сменой</h3>
-                <p class="stage-text" data-i18n="about.s1.text">Официант, затем бариста Teriyaki в Amirsoy Resort. В Teriyaki Bistro стал кассиром и помощником менеджера: касса, смена в часы пик, сложные гости.</p>
-              </div>
-            </li>
-            <li class="stage">
-              <p class="stage-period" data-i18n="about.s2.period">Осень 2025 — весна 2026</p>
-              <div>
-                <h3 class="stage-title" data-i18n="about.s2.title">Продажи в учебном центре</h3>
-                <p class="stage-text" data-i18n="about.s2.text">Менеджер по продажам. Принимал входящие обращения, перезванивал, консультировал учеников и родителей и доводил заявки до записи на курс.</p>
-              </div>
-            </li>
-            <li class="stage">
-              <p class="stage-period" data-i18n="about.s3.period">С мая 2026</p>
-              <div>
-                <h3 class="stage-title" data-i18n="about.s3.title">TheCRM</h3>
-                <p class="stage-text" data-i18n="about.s3.text">Отвечаю за продажи CRM для учебных центров: разбираю, как у центра идут заявки, и показываю, как вести их в системе.</p>
-              </div>
-            </li>
-          </ol>
-          <p class="about-earlier" data-i18n="about.earlier">До этого — доставка, мобильная съёмка и монтаж видео для концертов.</p>
-        </div>
-
-        <aside class="about-facts" aria-label="Коротко" data-i18n-aria="about.factsLabel">
-          <dl>
-            <div><dt data-i18n="about.facts.eduLabel">Образование</dt><dd data-i18n="about.facts.edu">Школа, 2024</dd></div>
-            <div><dt data-i18n="about.facts.langLabel">Языки</dt><dd data-i18n="about.facts.langs">Узбекский и русский — веду переговоры. Английский — готовился к IELTS, продолжаю учить.</dd></div>
-            <div><dt data-i18n="about.facts.cityLabel">Город</dt><dd data-i18n="about.facts.city">Ташкент</dd></div>
-          </dl>
-        </aside>
+    <!-- 4.2 VALUE ARCHITECTURE -->
+    <section class="section" id="value">
+      <div class="wrap">
+        <div class="sec-head" id="valueHeadMount"></div>
+        <div class="value-grid reveal" id="valueGridMount"></div>
       </div>
     </section>
 
-    <!-- Контакты -->
-    <section class="section section-contact" id="contact" aria-labelledby="contactTitle">
-      <div class="container contact-grid">
-        <div class="contact-main">
-          <h2 class="section-title" id="contactTitle" data-i18n="contact.title">Контакты</h2>
-          <p class="section-intro" data-i18n="contact.intro">Быстрее всего отвечаю в Telegram. Можно позвонить или написать на почту.</p>
-          <a class="btn btn-primary" href="https://t.me/+998330067006" data-contact="telegram" target="_blank" rel="noopener" data-i18n="hero.telegram">Написать в Telegram</a>
-        </div>
-
-        <ul class="contact-list">
-          <li><a href="https://t.me/+998330067006" data-contact="telegram" target="_blank" rel="noopener"><span class="contact-label">Telegram</span><span class="contact-value" data-contact-text="telegram">+998 33 006 70 06</span></a></li>
-          <li><a href="mailto:tursunovsarvar23@gmail.com" data-contact="email"><span class="contact-label" data-i18n="contact.labels.email">Почта</span><span class="contact-value" data-contact-text="email">tursunovsarvar23@gmail.com</span></a></li>
-          <li><a href="tel:+998330067006" data-contact="phone"><span class="contact-label" data-i18n="contact.labels.phone">Телефон</span><span class="contact-value" data-contact-text="phone">+998 33 006 70 06</span></a></li>
-          <li><a href="assets/sarvar-tursunov-resume-ru.pdf" data-contact="resume" download><span class="contact-label" data-i18n="contact.labels.resume">Резюме</span><span class="contact-value" data-i18n="contact.resumeValue">PDF, на русском</span></a></li>
-        </ul>
+    <!-- 4.3 DIRECTOR LAB (LABS 01-03 + SCENE B PIPELINE X-RAY) -->
+    <section class="section section-subtle" id="lab">
+      <span id="simulator" class="legacy-anchor" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="sec-head" id="labHeadMount"></div>
+        <div id="directorLabMount"></div>
       </div>
+    </section>
+
+    <!-- 4.4 STORY («ОДНА ЗАЯВКА. ДВА ИСХОДА.») -->
+    <section class="section" id="story">
+      <span id="example" class="legacy-anchor" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="sec-head" id="storyHeadMount"></div>
+        <div class="reveal" id="storyMount"></div>
+      </div>
+    </section>
+
+    <!-- 4.5 OPERATING ATLAS (SCENE C) -->
+    <section class="section section-subtle" id="atlas">
+      <div class="wrap">
+        <div class="sec-head" id="atlasHeadMount"></div>
+        <div id="atlasMount"></div>
+      </div>
+    </section>
+
+    <!-- 4.6 WORK / CASE FILES (EDITORIAL PAPER BAND) -->
+    <section class="section surface-paper" id="work">
+      <span id="clients" class="legacy-anchor" aria-hidden="true"></span>
+      <span id="projects" class="legacy-anchor" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="sec-head" id="workHeadMount"></div>
+        <div class="work-grid reveal" id="workGridMount"></div>
+      </div>
+    </section>
+
+    <!-- 4.7 METHOD -->
+    <section class="section" id="method">
+      <div class="wrap">
+        <div class="sec-head" id="methodHeadMount"></div>
+        <div class="method-grid reveal" id="methodGridMount"></div>
+      </div>
+    </section>
+
+    <!-- 4.8 ABOUT / CAREER (EDITORIAL PAPER BAND) -->
+    <section class="section surface-paper" id="about">
+      <span id="experience" class="legacy-anchor" aria-hidden="true"></span>
+      <span id="skills" class="legacy-anchor" aria-hidden="true"></span>
+      <div class="wrap">
+        <div class="sec-head" id="aboutHeadMount"></div>
+        <div class="career-layout reveal" id="careerMount"></div>
+      </div>
+    </section>
+
+    <!-- 4.9 INSIGHTS PREVIEW -->
+    <section class="section" id="insights">
+      <div class="wrap">
+        <div class="sec-head" id="insightsHeadMount"></div>
+        <div class="insights-grid reveal" id="insightsGridMount"></div>
+      </div>
+    </section>
+
+    <!-- 4.10 CONTACT -->
+    <section class="section contact-band" id="contact">
+      <div class="wrap" id="contactMount"></div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p data-i18n="footer.copy">© 2027 Сарвар Турсунов · Ташкент</p>
-    </div>
-  </footer>
+  <footer class="site-footer" id="siteFooter"></footer>
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script src="./src/content/profile.js"></script>
+  <script src="./src/content/cases.js"></script>
+  <script src="./src/content/insights.js"></script>
+  <script src="./src/content/locales.js"></script>
+  <script src="./src/model/format.js"></script>
+  <script src="./src/model/validation.js"></script>
+  <script src="./src/model/pipeline.js"></script>
+  <script src="./src/model/forecast.js"></script>
+  <script src="./src/model/operations.js"></script>
+  <script src="./src/scenes/lifecycle.js"></script>
+  <script src="./src/scenes/core-scene.js"></script>
+  <script src="./src/scenes/pipeline-xray.js"></script>
+  <script src="./src/scenes/atlas-scene.js"></script>
+  <script src="./src/ui/shell.js"></script>
+  <script src="./src/ui/charts.js"></script>
+  <script src="./src/ui/lab-renderer.js"></script>
+  <script src="./src/ui/pages.js"></script>
 </body>
 </html>

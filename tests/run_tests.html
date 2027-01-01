@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>ASTRA Pure Model Test Suite</title>
+</head>
+<body>
+  <pre id="test-output">Running...</pre>
+  <script src="../src/model/format.js"></script>
+  <script src="../src/model/validation.js"></script>
+  <script src="../src/model/pipeline.js"></script>
+  <script src="../src/model/forecast.js"></script>
+  <script src="../src/model/operations.js"></script>
+  <script>
+    (function () {
+      const results = [];
+      let failed = 0;
+
+      function ok(cond, name) {
+        if (!cond) {
+          failed++;
+          results.push("FAIL: " + name);
+        } else {
+          results.push("PASS: " + name);
+        }
+      }
+
+      function near(actual, expected, name) {
+        const tol = Math.max(1e-8, Math.abs(expected) * 1e-12);
+        ok(typeof actual === "number" && Math.abs(actual - expected) <= tol, name + " (got " + actual + ", expected " + expected + ")");
+      }
+
+      const Fmt = window.ASTRA_FORMAT;
+      const Val = window.ASTRA_VALIDATION;
+      const Pipe = window.ASTRA_PIPELINE;
+      const Fore = window.ASTRA_FORECAST;
+      const Ops = window.ASTRA_OPERATIONS;
+
+      // Lab 01
+      const p = Pipe.calculate(Pipe.DEMO);
+      near(p.scenarioA.counts[1], 300, "Lab01 A.contact");
+      near(p.scenarioA.counts[2], 135, "Lab01 A.booked");
+      near(p.scenarioA.counts[3], 87.75, "Lab01 A.attended");
+      near(p.paidA, 43.875, "Lab01 A.paid");
+      near(p.paidB, 77.1375, "Lab01 B.paid");
+      near(p.deltaPaid, 33.2625, "Lab01 deltaPaid");
+      near(p.deltaRevenue, 23283750, "Lab01 deltaRevenue");
+      near(p.contribution, 12470250, "Lab01 contribution");
+      near(p.breakEvenPaid, 1500000 / 420000, "Lab01 breakEvenPaid");
+
+      const pZero = Pipe.calculate(Object.assign({}, Pipe.DEMO, { L: 0 }));
+      ok(pZero.paidA === 0 && pZero.crTotalA === null, "Lab01 L=0 safe");
+      const pFull = Pipe.calculate(Object.assign({}, Pipe.DEMO, { L: 100, a1: 100, a2: 100, a3: 100, a4: 100 }));
+      ok(pFull.paidA === 100 && pFull.sensitivities[0].deltaRevenue === 0, "Lab01 100% clamp");
+      const pWorse = Pipe.calculate(Object.assign({}, Pipe.DEMO, { b1: 50, b2: 30, b3: 50, b4: 30 }));
+      ok(pWorse.deltaPaid < 0 && pWorse.deltaRevenue < 0 && pWorse.contribution < 0, "Lab01 B<A negative");
+      const pZeroM = Pipe.calculate(Object.assign({}, Pipe.DEMO, { margin: 0 }));
+      ok(pZeroM.breakEvenPaid === null, "Lab01 margin=0 breakEven null");
+      const vBad = Val.validateSchema(Object.assign({}, Pipe.DEMO, { L: -1, a2: 101 }), Pipe.SCHEMA);
+      ok(!vBad.valid && vBad.fieldErrors.L === "min" && vBad.fieldErrors.a2 === "max", "Lab01 validation bounds");
+
+      // Lab 02
+      const f = Fore.calculate(Fore.DEMO);
+      near(f.base[0].retained, 276, "Lab02 M1 retained");
+      near(f.base[0].enrolled, 45, "Lab02 M1 enrolled");
+      near(f.base[0].active, 321, "Lab02 M1 active");
+      near(f.base[0].billing, 224700000, "Lab02 M1 billing");
+      near(f.base[0].cashIn, 213465000, "Lab02 M1 cashIn");
+      near(f.base[0].costs, 162780000, "Lab02 M1 costs");
+      near(f.base[0].netCash, 50685000, "Lab02 M1 netCash");
+      near(f.base[1].active, 340.32, "Lab02 M2 active");
+      near(f.base[2].active, 358.0944, "Lab02 M3 active");
+      near(f.base[3].active, 360, "Lab02 M4 active capped");
+      near(f.base[3].unserved, 14.446848, "Lab02 M4 unserved");
+      ok(f.capHitMonth === 4 && f.breakEvenActive === 217, "Lab02 capHit=4 breakEven=217");
+
+      const fOver = Fore.calculate(Object.assign({}, Fore.DEMO, { A0: 300, cap: 100, q: 0 }));
+      ok(fOver.overCapacityAtStart && fOver.base[0].active === 300 && fOver.base[0].enrolled === 0, "Lab02 A0>cap preserves students");
+      const fZeroCap = Fore.calculate(Object.assign({}, Fore.DEMO, { A0: 0, cap: 0 }));
+      ok(fZeroCap.base[0].active === 0, "Lab02 cap=0");
+      const fChurn100 = Fore.calculate(Object.assign({}, Fore.DEMO, { q: 100 }));
+      ok(fChurn100.base[0].retained === 0 && fChurn100.base[0].active === 45, "Lab02 q=100%");
+      const fNegUnit = Fore.calculate(Object.assign({}, Fore.DEMO, { P: 150000, r: 90, V: 180000 }));
+      ok(fNegUnit.breakEvenActive === null, "Lab02 P*r<=V breakEven null");
+
+      // Lab 03
+      const o = Ops.calculate(Ops.DEMO);
+      near(o.items[0].rate, 8.75, "Lab03 followup 8.75%");
+      near(o.items[1].rate, 12, "Lab03 attendance 12%");
+      near(o.items[2].rate, 6, "Lab03 debt 6%");
+      near(o.items[3].rate, 4, "Lab03 completeness 4%");
+      near(o.items[4].rate, (22 / 120) * 100, "Lab03 noshow 18.33%");
+      ok(o.items[0].status === "exceeded" && o.items[1].status === "critical" && o.items[3].status === "critical", "Lab03 statuses");
+      ok(o.sorted.map(x => x.id).join(",") === "attendance,completeness,noshow,followup,debt", "Lab03 deterministic sort");
+
+      const oZeroD = Ops.calculate(Object.assign({}, Ops.DEMO, { n0: 0, d0: 0 }));
+      ok(oZeroD.items[0].status === "unknown" && oZeroD.items[0].rate === null && oZeroD.knownCount === 4, "Lab03 d=0 -> unknown");
+      const oZeroT0 = Ops.calculate(Object.assign({}, Ops.DEMO, { n0: 0, d0: 100, t0: 0 }));
+      const oZeroT1 = Ops.calculate(Object.assign({}, Ops.DEMO, { n0: 1, d0: 100, t0: 0 }));
+      ok(oZeroT0.items[0].status === "ok" && oZeroT1.items[0].status === "exceeded", "Lab03 t=0 rule");
+      ok(Ops.validatePairs(Object.assign({}, Ops.DEMO, { n2: 400, d2: 300 })).length === 1, "Lab03 n>d blocked");
+
+      // CSV Injection guard
+      ok(Fmt.csvCell("=SUM(A1)") === "\"'=SUM(A1)\"" && Fmt.csvCell(42) === "\"42\"", "CSV formula injection guard");
+
+      document.getElementById("test-output").textContent =
+        (failed === 0 ? "ALL_TESTS_PASSED (" + results.length + "/" + results.length + ")\n" : "FAILED (" + failed + ")\n") +
+        results.join("\n");
+    })();
+  </script>
+</body>
+</html>
