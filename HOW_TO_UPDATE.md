@@ -1,67 +1,46 @@
-# Как обновлять сайт без правок вёрстки
+# Как обновлять сайт ASTRA (руководство для владельца)
 
-Все тексты, контакты, проекты и переводы (`RU`, `UZ`, `EN`) вынесены в один файл — [`data.js`](./data.js). Править `index.html` и `styles.css` при добавлении нового кейса не нужно.
+Все данные сайта разложены по отдельным модулям в папке `src/content/`, поэтому для обновления контактов, биографии, кейсов или заметок не нужно переписывать вёрстку или калькуляторы.
 
-## 1. Как добавить новый проект (например, Brooklyn Academy)
+## 1. Контакты, биография, навыки и языки
 
-1. Подготовьте оптимизированную фотографию в формате WebP (и запасную JPG) и положите в папку `assets/`.
-   - Для кадра 3:2 или 16:9 достаточно ширины `1200–1280 px` и веса до `150 КБ`.
-2. Откройте `data.js` и найдите массив `projects.items` в каждом языке (`ru`, `uz`, `en`).
-3. Добавьте новый объект в массив `items` по образцу:
+Откройте файл `src/content/profile.js`:
+- `contacts` — ссылки на Telegram, Email, телефон, `thecrm.uz` и пути к PDF-резюме (`ru`, `uz`, `en`).
+- `portrait` — пути к основному портрету (`assets/sarvar-portrait-480.webp`, `assets/sarvar-portrait-600.webp`, `assets/sarvar-photo.jpg`).
+- `chapters` — 5 глав карьерного пути (тексты на трёх языках `ru`, `uz`, `en`).
+- `competencies` — 6 карточек компетенций с проверяемым артефактом.
+- `languages` — языки и уровни. Когда будет получен новый результат IELTS или подтверждена формулировка по обучению в университете, обновите соответствующий блок в `chapters` и `languages`.
 
-```js
-{
-  id: "brooklyn-academy",
-  period: "Осень 2025 — весна 2026",
-  role: "Менеджер по продажам",
-  name: "Brooklyn Academy",
-  subtitle: "Учебный центр, Ташкент",
-  task: "Задача в 1–2 предложениях.",
-  actions: [
-    "Первое конкретное личное действие.",
-    "Второе конкретное личное действие.",
-  ],
-  stage: "Завершённый этап.",
-  proof: "Ссылка или подтверждение (необязательно)",
-  proofUrl: "https://...",
-  note: "Дополнительная сноска (необязательно).",
-  media: {
-    type: "image",
-    src: "assets/brooklyn-academy.webp",
-    fallbackSrc: "assets/brooklyn-academy.jpg",
-    width: 1280,
-    height: 720,
-    alt: "Описание снимка для скринридера",
-    caption: "Короткая подпись под снимком.",
-  },
-}
-```
+> **Важно:** в текстах на сайте и в Schema.org публикуйте только подтверждённые факты (роль в TheCRM — B2B-продажи; переговоры и демо не подаются как завершённые внедрения без письменного согласия центра).
 
-Если вместо фото нужен ролик (20–30 секунд с загрузкой по нажатию и субтитрами):
+## 2. Кейсы и направления работы
 
-```js
-media: {
-  type: "video",
-  poster: "assets/crm-demo-cover.webp",
-  videoSrc: "assets/crm-demo.mp4",
-  captionsSrc: "assets/crm-demo-ru.vtt",
-  width: 1280,
-  height: 720,
-  alt: "Кадр из разбора задачи в TheCRM",
-  playLabel: "Смотреть 25 сек",
-  caption: "Как выглядит задача на повторный звонок в TheCRM.",
-}
-```
+Откройте файл `src/content/cases.js`:
+- Каждый объект в `ASTRA_CASES` соответствует одной карточке и отдельной странице `/work/<slug>/`.
+- Управляющие поля:
+  - `status`: `"discussion"` | `"demo"` | `"pilot"` | `"implementation"` | `"support"` | `"completed"` | `"unknown"`.
+  - `asOf`: дата актуальности (`YYYY-MM`).
+  - `publishCompany`, `publishLogo`, `publishMetric`: держите `false`, пока нет письменного разрешения компании на публикацию логотипа или цифр.
+- Чтобы добавить новый кейс, добавьте объект в `ASTRA_CASES`, скопируйте папку `work/pipeline-followup/` под новым именем `<slug>`, обновите `data-case="<slug>"`, `<title>`, `<meta name="description">`, `<link rel="canonical">` и добавьте новый URL в `sitemap.xml`.
 
-## 2. Как обновить Telegram, учёбу в TTPU и резюме
+## 3. Практические заметки (`/insights/`)
 
-- **Telegram:** в `data.js` → блок `contacts` замените `telegramUrl` на прямой профиль (`https://t.me/ваш_ник`) и `telegramDisplay` на `@ваш_ник`. Также обновите fallback-ссылки в `index.html` для режима без JavaScript.
-- **Учёба в TTPU (Artificial Intelligence):** в `data.js` → `locales.<lang>.about.facts.edu` обновите строку образования в `ru`, `uz` и `en` после сверки.
-- **Портрет после новой съёмки (4:5):** сохраните файлы `assets/sarvar-portrait-480.webp`, `assets/sarvar-portrait-600.webp` и запасной `assets/sarvar-photo.jpg`.
-- **Резюме PDF:** замените файлы `assets/sarvar-tursunov-resume-ru.pdf`, `assets/sarvar-tursunov-resume-uz.pdf`, `assets/sarvar-tursunov-resume-en.pdf`.
+Откройте файл `src/content/insights.js`:
+- Каждый элемент массива `ASTRA_INSIGHTS` содержит `slug`, `date`, `readTime`, `labLink`, `title`, `thesis`, `body`, `tableHead`, `tableRows` и блок `tomorrow` на трёх языках (`ru`, `uz`, `en`).
+- При добавлении новой статьи скопируйте `insights/five-questions/index.html` в `insights/<slug>/index.html`, замените `data-insight="<slug>"` и мета-теги, затем добавьте маршрут в `sitemap.xml`.
 
-## 3. Старые ссылки, которые продолжают работать
+## 4. Интерфейсные тексты (`RU / UZ / EN`)
 
-- `#clients` → открывает раздел «Проекты» (`#projects`)
-- `#simulator` → открывает «Учебный пример» (`#example`)
-- `#experience` и `#skills` → открывают опыт в разделе «Обо мне» (`#about`)
+Откройте файл `src/content/locales.js` — здесь лежат все заголовки, подписи кнопок, формулы пояснений в Director Lab, тексты сцены `ASTRA CORE`, `Operating Atlas` и конструктора контактов.
+
+## 5. Фотографии, OG-карточка и PDF-резюме
+
+- **Портрет**: замените файлы в `assets/` (`sarvar-photo.jpg`, `sarvar-portrait-480.webp`, `sarvar-portrait-600.webp`) с сохранением тех же имён.
+- **OG-изображение для превью в Telegram / LinkedIn**: `assets/og-astra.png` (`1200×630`).
+- **PDF-резюме**: замените `assets/sarvar-tursunov-resume-ru.pdf`, `assets/sarvar-tursunov-resume-uz.pdf`, `assets/sarvar-tursunov-resume-en.pdf`.
+
+## 6. Проверка перед публикацией
+
+1. Откройте `tests/run_tests.html` в браузере (или запустите `node tests/verify_models.cjs`, если установлен Node.js) — все 41 тест моделей должны пройти (`PASS`).
+2. Проверьте главную страницу и `/labs/`, `/work/`, `/about/`, `/contact/` в режимах `RU`, `UZ`, `EN` и на мобильной ширине `390px`.
+3. Убедитесь, что при переключении языка введённые числа в Director Lab сохраняются, а чекбокс прикрепления расчёта на странице контактов выключен по умолчанию.

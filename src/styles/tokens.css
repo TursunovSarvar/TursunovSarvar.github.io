@@ -1,0 +1,96 @@
+/* ==========================================================================
+   ASTRA Design System — Tokens (v2.0)
+   Cinematic Graphite / Swiss Editorial / Executive Intelligence
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Core Graphite Studio Surfaces */
+  --bg: #0b1012;
+  --bg-2: #10191d;
+  --bg-3: #162227;
+  --panel: rgba(16, 25, 29, 0.86);
+  --panel-solid: #111c20;
+  --panel-elevated: #18252b;
+  --glass: rgba(11, 16, 18, 0.82);
+
+  /* Ink & Borders (WCAG AA >= 4.5:1 verified) */
+  --text: #f3f5ef;
+  --sub: #adc0bc;
+  --muted: #849a95;
+  --line: #273739;
+  --line-strong: #395052;
+  --specular: rgba(184, 243, 216, 0.12);
+
+  /* Signature ASTRA Accents */
+  --mint: #b8f3d8;
+  --mint-hover: #d4ff9c;
+  --mint-soft: rgba(184, 243, 216, 0.1);
+  --mint-border: rgba(184, 243, 216, 0.34);
+  --mint-ink: #0a1d1a;
+
+  --warn: #f3bf76;
+  --warn-soft: rgba(243, 191, 118, 0.14);
+  --danger: #ff817c;
+  --danger-soft: rgba(255, 129, 124, 0.14);
+  --slate-nodata: #7d918e;
+
+  /* Editorial Paper Surface (used on long-form sections & light mode) */
+  --paper-bg: #f2f1ea;
+  --paper-surface: #faf9f5;
+  --paper-ink: #131b1b;
+  --paper-sub: #445c56;
+  --paper-line: #cfd6cf;
+  --paper-accent: #0b6756;
+  --paper-accent-soft: rgba(11, 103, 86, 0.08);
+
+  /* Typography */
+  --sans: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --serif: "PT Serif", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Layout & Motion */
+  --max: 1440px;
+  --gutter: clamp(18px, 4vw, 64px);
+  --header-h: 72px;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 180ms;
+  --t-med: 320ms;
+  --t-slow: 640ms;
+}
+
+/* Full Editorial Paper Light Theme (optional toggle) */
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f2f1ea;
+  --bg-2: #e9e8df;
+  --bg-3: #e0dfd5;
+  --panel: rgba(250, 249, 245, 0.92);
+  --panel-solid: #faf9f5;
+  --panel-elevated: #ffffff;
+  --glass: rgba(242, 241, 234, 0.88);
+
+  --text: #131b1b;
+  --sub: #445c56;
+  --muted: #58706a;
+  --line: #cfd6cf;
+  --line-strong: #a7b7b1;
+  --specular: rgba(11, 103, 86, 0.08);
+
+  --mint: #0b6756;
+  --mint-hover: #085143;
+  --mint-soft: rgba(11, 103, 86, 0.09);
+  --mint-border: rgba(11, 103, 86, 0.32);
+  --mint-ink: #f8faf9;
+
+  --warn: #9a5b08;
+  --warn-soft: rgba(154, 91, 8, 0.12);
+  --danger: #b42318;
+  --danger-soft: rgba(180, 35, 24, 0.1);
+}
